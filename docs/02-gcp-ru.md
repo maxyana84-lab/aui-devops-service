@@ -55,6 +55,15 @@ cd aui-devops-service
 ```
 </details>
 
+## 2.4. Включить API (один раз)
+
+В новом проекте нужные сервисы GCP выключены. Включи их (займёт около минуты):
+
+```bash
+gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com \
+  iam.googleapis.com compute.googleapis.com container.googleapis.com
+```
+
 ## 2.5. Создать кластер (Terraform, этап 1)
 
 ```bash
