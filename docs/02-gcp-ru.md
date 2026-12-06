@@ -1,8 +1,7 @@
 # Шаг 2. Google Cloud и запуск инфраструктуры
 
-Все команды ниже выполняются в терминале на твоём компьютере.
-На Windows используй **Git Bash** (ставится вместе с Git: https://git-scm.com/download/win),
-в нём работают все команды из этой инструкции, включая `openssl` и `read`.
+Все команды ниже выполняются в терминале.
+Проще всего выполнять их в Google Cloud Shell (см. 2.2): это терминал прямо в браузере.
 Где написано `<...>`, подставь своё значение.
 
 ## 2.1. Аккаунт и проект GCP
@@ -13,28 +12,38 @@
 2. Сверху слева нажми на выбор проекта → **New project** → имя `aui-devops` → **Create**.
 3. Запиши **Project ID** (он показан под именем, например `aui-devops-123456`).
 
-## 2.2. Установка инструментов
+## 2.2. Терминал: Google Cloud Shell (ничего устанавливать не нужно)
 
-- **gcloud CLI:** https://cloud.google.com/sdk/docs/install
-- **Terraform:** https://developer.hashicorp.com/terraform/install
-- **kubectl:** `gcloud components install kubectl gke-gcloud-auth-plugin`
+Удобнее всего работать прямо в браузере, в **Cloud Shell**: там уже есть
+`gcloud`, `terraform`, `kubectl` и `git`, и вход в GCP выполнен автоматически.
 
-Проверка: `gcloud version`, `terraform version`, `kubectl version --client`.
-
-## 2.3. Вход в GCP из терминала
+1. В консоли GCP нажми значок терминала `>_` справа сверху (**Activate Cloud Shell**).
+2. Внизу откроется терминал. Если спросит **Authorize**, нажми **Authorize**.
+3. Выполни:
 
 ```bash
-gcloud auth login
-gcloud auth application-default login     # даёт доступ Terraform
 gcloud config set project <PROJECT_ID>
-```
-
-## 2.4. Скачать код
-
-```bash
 git clone https://github.com/maxyana84-lab/aui-devops-service.git
 cd aui-devops-service
 ```
+
+Файлы в Cloud Shell (в том числе state-файлы Terraform) хранятся в домашней папке и
+не пропадают между сессиями. Скачать файл к себе: меню `⋮` в Cloud Shell → **Download**.
+
+<details><summary>Вариант со своим компьютером (если не хочешь Cloud Shell)</summary>
+
+Установи gcloud CLI (https://cloud.google.com/sdk/docs/install), Terraform
+(https://developer.hashicorp.com/terraform/install) и
+`gcloud components install kubectl gke-gcloud-auth-plugin`, затем:
+
+```bash
+gcloud auth login
+gcloud auth application-default login
+gcloud config set project <PROJECT_ID>
+git clone https://github.com/maxyana84-lab/aui-devops-service.git
+cd aui-devops-service
+```
+</details>
 
 ## 2.5. Создать кластер (Terraform, этап 1)
 
