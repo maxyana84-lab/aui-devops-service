@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Terraform (state is shared separately as required, never commit secrets)
+.terraform/
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Secrets
+*.pem
+*.key
+*.json.key
+.env
+kubeconfig*
