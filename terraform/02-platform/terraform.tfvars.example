@@ -1,3 +1,3 @@
 project_id        = "your-gcp-project-id"
 letsencrypt_email = "you@example.com"
-dockerhub_repo    = "yourdockerid/aui-devops-service"
+# dockerhub_repo  = "maxyana/aui-devops-service"  # default

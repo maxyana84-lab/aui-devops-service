@@ -1,6 +1,8 @@
 # Шаг 2. Google Cloud и запуск инфраструктуры
 
 Все команды ниже выполняются в терминале на твоём компьютере.
+На Windows используй **Git Bash** (ставится вместе с Git: https://git-scm.com/download/win),
+в нём работают все команды из этой инструкции, включая `openssl` и `read`.
 Где написано `<...>`, подставь своё значение.
 
 ## 2.1. Аккаунт и проект GCP
@@ -60,7 +62,7 @@ kubectl get nodes
 ```bash
 cd ../02-platform
 cp terraform.tfvars.example terraform.tfvars
-# впиши project_id, свой e-mail и dockerhub_repo = "<DockerID>/aui-devops-service"
+# впиши project_id и свой e-mail (репозиторий maxyana/aui-devops-service уже указан по умолчанию)
 terraform init
 terraform apply       # ~10 минут
 terraform output                          # адреса Jenkins, сервиса и Grafana
@@ -72,7 +74,7 @@ terraform output -raw jenkins_admin_password; echo
 Docker Hub (вставь токен, когда терминал попросит; символы видны не будут):
 
 ```bash
-read -p "Docker ID: " DH_USER; read -s -p "Docker Hub token: " DH_TOKEN; echo
+DH_USER=maxyana; read -s -p "Docker Hub token: " DH_TOKEN; echo
 kubectl -n jenkins create secret generic dockerhub \
   --from-literal=username="$DH_USER" --from-literal=password="$DH_TOKEN"
 kubectl -n jenkins label secret dockerhub jenkins.io/credentials-type=usernamePassword

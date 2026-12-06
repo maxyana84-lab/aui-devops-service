@@ -29,8 +29,9 @@ variable "git_repo_url" {
 }
 
 variable "dockerhub_repo" {
-  description = "Private Docker Hub repository, e.g. mydockerid/aui-devops-service"
+  description = "Private Docker Hub repository (<docker-id>/<repo>)"
   type        = string
+  default     = "maxyana/aui-devops-service"
 }
 
 variable "enable_monitoring" {
