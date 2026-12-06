@@ -1,0 +1,53 @@
+# Dynamic agent for pipeline A. Created per build, deleted afterwards.
+apiVersion: v1
+kind: Pod
+spec:
+  serviceAccountName: jenkins-deployer
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  containers:
+    - name: python
+      image: python:3.12-slim
+      command: ["sleep"]
+      args: ["infinity"]
+      env:
+        - name: HOME
+          value: /tmp
+      resources:
+        requests: { cpu: 200m, memory: 256Mi }
+    - name: kubectl
+      image: alpine/k8s:1.36.7  # kubectl + curl + git
+      command: ["sleep"]
+      args: ["infinity"]
+      env:
+        - name: HOME
+          value: /tmp
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+    # Rootless BuildKit: builds and pushes images without Docker and without a
+    # privileged container.
+    - name: buildkit
+      image: moby/buildkit:v0.35.1-rootless
+      command: ["sleep"]
+      args: ["infinity"]
+      env:
+        - name: BUILDKITD_FLAGS
+          value: --oci-worker-no-process-sandbox
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: Unconfined
+        appArmorProfile:
+          type: Unconfined
+      resources:
+        requests: { cpu: 500m, memory: 512Mi }
+      volumeMounts:
+        - name: buildkitd
+          mountPath: /home/user/.local/share/buildkit
+  volumes:
+    - name: buildkitd
+      emptyDir: {}

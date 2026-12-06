@@ -1,0 +1,37 @@
+service:
+  spec:
+    type: LoadBalancer
+    loadBalancerIP: ${ingress_ip}
+    externalTrafficPolicy: Local
+
+ports:
+  web:
+    # Let's Encrypt HTTP-01 challenges must reach port 80; everything else is
+    # permanently redirected to HTTPS.
+    allowACMEByPass: true
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    http:
+      tls:
+        enabled: true
+
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+
+metrics:
+  prometheus:
+    serviceMonitor:
+      enabled: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi

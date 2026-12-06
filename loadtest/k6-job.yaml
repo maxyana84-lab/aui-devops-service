@@ -1,0 +1,38 @@
+# Runs the k6 load test inside the cluster. Before applying:
+#   kubectl create namespace loadtest
+#   kubectl -n loadtest create configmap k6-script --from-file=loadtest/k6-load.js
+# and replace __APP_HOST__ below (terraform output app_url).
+# Watch scaling in another terminal:  kubectl -n devops get hpa,pods -w
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-load
+  namespace: loadtest
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 12345
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: k6
+          image: grafana/k6:1.8.3
+          args: ["run", "-e", "APP_URL=https://__APP_HOST__", "/scripts/k6-load.js"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: { cpu: 500m, memory: 256Mi }
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+      volumes:
+        - name: script
+          configMap:
+            name: k6-script

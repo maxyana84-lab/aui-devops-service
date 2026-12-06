@@ -1,0 +1,5 @@
+project_id = "your-gcp-project-id"
+# region   = "europe-west1"
+# zone     = "europe-west1-b"
+# Restrict API access to your own public IP (find it at https://ifconfig.me):
+# master_authorized_cidrs = ["1.2.3.4/32"]

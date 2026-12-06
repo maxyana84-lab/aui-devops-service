@@ -1,0 +1,110 @@
+# Шаг 2. Google Cloud и запуск инфраструктуры
+
+Все команды ниже выполняются в терминале на твоём компьютере.
+Где написано `<...>`, подставь своё значение.
+
+## 2.1. Аккаунт и проект GCP
+
+1. Открой https://console.cloud.google.com и войди Google-аккаунтом.
+   Новым аккаунтам дают пробный период с кредитом $300: этого с запасом хватит на задание.
+   Нужно будет привязать карту, но в пробном периоде деньги сами не списываются.
+2. Сверху слева нажми на выбор проекта → **New project** → имя `aui-devops` → **Create**.
+3. Запиши **Project ID** (он показан под именем, например `aui-devops-123456`).
+
+## 2.2. Установка инструментов
+
+- **gcloud CLI:** https://cloud.google.com/sdk/docs/install
+- **Terraform:** https://developer.hashicorp.com/terraform/install
+- **kubectl:** `gcloud components install kubectl gke-gcloud-auth-plugin`
+
+Проверка: `gcloud version`, `terraform version`, `kubectl version --client`.
+
+## 2.3. Вход в GCP из терминала
+
+```bash
+gcloud auth login
+gcloud auth application-default login     # даёт доступ Terraform
+gcloud config set project <PROJECT_ID>
+```
+
+## 2.4. Скачать код
+
+```bash
+git clone https://github.com/maxyana84-lab/aui-devops-service.git
+cd aui-devops-service
+```
+
+## 2.5. Создать кластер (Terraform, этап 1)
+
+```bash
+cd terraform/01-gke
+cp terraform.tfvars.example terraform.tfvars
+# открой terraform.tfvars и впиши свой project_id
+terraform init
+terraform plan        # показывает, что будет создано
+terraform apply       # введи yes. Займёт ~10-15 минут
+```
+
+**Скриншот:** вывод `terraform apply` (строка `Apply complete!`) и страницы
+Kubernetes Engine → Clusters и VPC network в консоли GCP.
+
+Подключи kubectl к кластеру (команду печатает сам Terraform):
+
+```bash
+terraform output -raw get_credentials_command | bash
+kubectl get nodes
+```
+
+## 2.6. Установить Traefik, cert-manager, Jenkins, мониторинг (этап 2)
+
+```bash
+cd ../02-platform
+cp terraform.tfvars.example terraform.tfvars
+# впиши project_id, свой e-mail и dockerhub_repo = "<DockerID>/aui-devops-service"
+terraform init
+terraform apply       # ~10 минут
+terraform output                          # адреса Jenkins, сервиса и Grafana
+terraform output -raw jenkins_admin_password; echo
+```
+
+## 2.7. Секреты для Jenkins (токены не попадают ни в Git, ни в Terraform)
+
+Docker Hub (вставь токен, когда терминал попросит; символы видны не будут):
+
+```bash
+read -p "Docker ID: " DH_USER; read -s -p "Docker Hub token: " DH_TOKEN; echo
+kubectl -n jenkins create secret generic dockerhub \
+  --from-literal=username="$DH_USER" --from-literal=password="$DH_TOKEN"
+kubectl -n jenkins label secret dockerhub jenkins.io/credentials-type=usernamePassword
+unset DH_TOKEN
+```
+
+Токен для вебхука GitHub (его же вставишь в GitHub в шаге 2.8):
+
+```bash
+WEBHOOK_TOKEN=$(openssl rand -hex 20); echo "$WEBHOOK_TOKEN"
+kubectl -n jenkins create secret generic github-webhook-token --from-literal=text="$WEBHOOK_TOKEN"
+kubectl -n jenkins label secret github-webhook-token jenkins.io/credentials-type=secretText
+```
+
+## 2.8. Вебхук GitHub → Jenkins (запуск CI/CD при merge PR)
+
+1. В репозитории GitHub: **Settings → Webhooks → Add webhook**
+2. **Payload URL:** `https://jenkins.<ip>.sslip.io/generic-webhook-trigger/invoke?token=<WEBHOOK_TOKEN>`
+3. **Content type:** `application/json`
+4. **Which events:** *Let me select individual events* → только **Pull requests**
+5. **Add webhook**
+
+## 2.9. Первый запуск
+
+1. Открой Jenkins (`terraform output jenkins_url`), логин `admin`.
+2. Там уже есть три задачи: `app-ci-cd`, `app-scale`, `app-inject-file`.
+3. Запусти `app-ci-cd` один раз вручную (**Build Now**): так Jenkins запомнит
+   триггер вебхука. Дальше он будет запускаться сам при каждом merge PR в `main`.
+
+## Когда всё сдано: удалить ресурсы, чтобы не тратить кредит
+
+```bash
+cd terraform/02-platform && terraform destroy
+cd ../01-gke && terraform destroy
+```

@@ -1,0 +1,72 @@
+// Pipeline B: set the number of replicas (and optionally the image tag).
+pipeline {
+  agent {
+    kubernetes {
+      yamlFile 'jenkins/pod-templates/kubectl.yaml'
+      defaultContainer 'kubectl'
+    }
+  }
+
+  parameters {
+    string(name: 'REPLICAS', defaultValue: '3', description: 'Desired number of replicas (1-20)')
+    string(name: 'IMAGE_TAG', defaultValue: '', description: 'Optional: new image tag (e.g. 12-ab34cd5). Empty = keep the current image.')
+  }
+
+  options {
+    timestamps()
+    timeout(time: 15, unit: 'MINUTES')
+    disableConcurrentBuilds()
+  }
+
+  stages {
+    stage('Validate parameters') {
+      steps {
+        script {
+          if (!(params.REPLICAS ==~ /^([1-9]|1[0-9]|20)$/)) {
+            error "REPLICAS must be an integer from 1 to 20, got '${params.REPLICAS}'"
+          }
+          if (params.IMAGE_TAG && !(params.IMAGE_TAG ==~ /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/)) {
+            error "IMAGE_TAG '${params.IMAGE_TAG}' is not a valid Docker tag"
+          }
+          currentBuild.displayName = "#${env.BUILD_NUMBER} replicas=${params.REPLICAS}" +
+            (params.IMAGE_TAG ? " tag=${params.IMAGE_TAG}" : '')
+        }
+      }
+    }
+
+    stage('Update image tag') {
+      when { expression { params.IMAGE_TAG?.trim() } }
+      steps {
+        sh '''
+          kubectl -n "$K8S_NAMESPACE" set image deployment/aui-devops-service \
+            app="docker.io/$DOCKERHUB_REPO:$IMAGE_TAG"
+        '''
+      }
+    }
+
+    stage('Scale') {
+      steps {
+        sh '''
+          # The HPA would override a plain `kubectl scale`, so its minimum is
+          # moved together with the replica count (max is never below it).
+          MAX=$(( REPLICAS > 10 ? REPLICAS : 10 ))
+          kubectl -n "$K8S_NAMESPACE" patch hpa aui-devops-service --type merge \
+            -p "{\\"spec\\":{\\"minReplicas\\":$REPLICAS,\\"maxReplicas\\":$MAX}}"
+          kubectl -n "$K8S_NAMESPACE" scale deployment/aui-devops-service --replicas="$REPLICAS"
+          kubectl -n "$K8S_NAMESPACE" rollout status deployment/aui-devops-service --timeout=5m
+        '''
+      }
+    }
+
+    stage('Verify') {
+      steps {
+        sh '''
+          kubectl -n "$K8S_NAMESPACE" get deployment aui-devops-service \
+            -o jsonpath='{"replicas: "}{.status.readyReplicas}{"/"}{.spec.replicas}{"\\nimage: "}{.spec.template.spec.containers[0].image}{"\\n"}'
+          kubectl -n "$K8S_NAMESPACE" get hpa aui-devops-service
+          kubectl -n "$K8S_NAMESPACE" get pods -l app=aui-devops-service -o wide
+        '''
+      }
+    }
+  }
+}

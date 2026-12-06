@@ -1,0 +1,92 @@
+controller:
+  admin:
+    username: admin
+    createSecret: true
+
+  # Only the plugins we need; versions are resolved at install time.
+  installPlugins:
+    - kubernetes
+    - workflow-aggregator
+    - git
+    - configuration-as-code
+    - job-dsl
+    - generic-webhook-trigger
+    - kubernetes-credentials-provider
+    - credentials-binding
+    - pipeline-stage-view
+    - timestamper
+
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+
+  # Builds never run on the controller: only on dynamic Kubernetes agents.
+  numExecutors: 0
+
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hostName: ${jenkins_host}
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    tls:
+      - secretName: jenkins-tls
+        hosts:
+          - ${jenkins_host}
+
+  JCasC:
+    defaultConfig: true
+    configScripts:
+      global-env: |
+        jenkins:
+          systemMessage: "AUI DevOps assignment - managed as code (JCasC)"
+          globalNodeProperties:
+            - envVars:
+                env:
+                  - key: DOCKERHUB_REPO
+                    value: "${dockerhub_repo}"
+                  - key: APP_HOST
+                    value: "${app_host}"
+                  - key: K8S_NAMESPACE
+                    value: "devops"
+      jobs: |
+        jobs:
+          - script: |
+              ['app-ci-cd': 'jenkins/Jenkinsfile.cicd',
+               'app-scale': 'jenkins/Jenkinsfile.scale',
+               'app-inject-file': 'jenkins/Jenkinsfile.inject'].each { name, path ->
+                pipelineJob(name) {
+                  definition {
+                    cpsScm {
+                      scm {
+                        git {
+                          remote { url('${git_repo_url}') }
+                          branch('*/main')
+                        }
+                      }
+                      scriptPath(path)
+                      lightweight(true)
+                    }
+                  }
+                }
+              }
+
+agent:
+  enabled: true
+  # Agent pods run with this SA; it may only deploy to the `devops` namespace.
+  serviceAccount: jenkins-deployer
+  useDefaultServiceAccount: false
+
+# Lets the kubernetes-credentials-provider plugin turn labelled Secrets in the
+# jenkins namespace into Jenkins credentials (the Docker Hub token never goes
+# through Git or Terraform state).
+rbac:
+  readSecrets: true
+
+persistence:
+  enabled: true
+  size: 10Gi

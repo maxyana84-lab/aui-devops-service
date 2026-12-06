@@ -1,0 +1,147 @@
+// Pipeline A: CI/CD. Triggered by a GitHub webhook when a PR is merged into
+// main: test -> build image -> push to private Docker Hub -> deploy to `devops`.
+// Runs on a dynamic Kubernetes agent pod (bonus 1).
+pipeline {
+  agent {
+    kubernetes {
+      yamlFile 'jenkins/pod-templates/cicd.yaml'
+      defaultContainer 'kubectl'
+    }
+  }
+
+  triggers {
+    GenericTrigger(
+      genericVariables: [
+        [key: 'GH_ACTION', value: '$.action'],
+        [key: 'GH_MERGED', value: '$.pull_request.merged'],
+        [key: 'GH_BASE',   value: '$.pull_request.base.ref'],
+        [key: 'GH_PR',     value: '$.number'],
+      ],
+      tokenCredentialId: 'github-webhook-token',
+      causeString: 'PR #$GH_PR merged into $GH_BASE',
+      regexpFilterText: '$GH_ACTION:$GH_MERGED:$GH_BASE',
+      regexpFilterExpression: '^closed:true:main$',
+      printContributedVariables: false,
+      printPostContent: false
+    )
+  }
+
+  options {
+    timestamps()
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    IMAGE_REPO = "docker.io/${env.DOCKERHUB_REPO}"
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        container('jnlp') {
+          checkout scm
+          script {
+            env.GIT_SHORT = sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()
+            env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_SHORT}"
+            currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.IMAGE_TAG}"
+          }
+        }
+      }
+    }
+
+    stage('Unit tests') {
+      steps {
+        container('python') {
+          dir('app') {
+            sh '''
+              python -m venv /tmp/venv
+              /tmp/venv/bin/pip install -q -r requirements-dev.txt
+              /tmp/venv/bin/python -m pytest -q
+            '''
+          }
+        }
+      }
+    }
+
+    stage('Build & push image') {
+      steps {
+        container('buildkit') {
+          withCredentials([usernamePassword(credentialsId: 'dockerhub',
+                                            usernameVariable: 'DH_USER',
+                                            passwordVariable: 'DH_TOKEN')]) {
+            sh '''
+              set +x
+              mkdir -p "$HOME/.docker"
+              AUTH=$(printf '%s:%s' "$DH_USER" "$DH_TOKEN" | base64 | tr -d '\\n')
+              printf '{"auths":{"https://index.docker.io/v1/":{"auth":"%s"}}}' "$AUTH" > "$HOME/.docker/config.json"
+              set -x
+              buildctl-daemonless.sh build \
+                --frontend dockerfile.v0 \
+                --local context=app \
+                --local dockerfile=app \
+                --opt build-arg:APP_VERSION="$IMAGE_TAG" \
+                --output type=image,name="$IMAGE_REPO:$IMAGE_TAG,$IMAGE_REPO:latest",push=true
+              rm -f "$HOME/.docker/config.json"
+            '''
+          }
+        }
+      }
+    }
+
+    stage('Deploy to devops namespace') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub',
+                                          usernameVariable: 'DH_USER',
+                                          passwordVariable: 'DH_TOKEN')]) {
+          sh '''
+            set +x
+            # Pull secret for the private Docker Hub repository
+            kubectl -n "$K8S_NAMESPACE" create secret docker-registry dockerhub-pull \
+              --docker-server=https://index.docker.io/v1/ \
+              --docker-username="$DH_USER" --docker-password="$DH_TOKEN" \
+              --dry-run=client -o yaml | kubectl apply -f -
+            set -x
+          '''
+        }
+        sh '''
+          mkdir -p rendered
+          for f in k8s/*.yaml; do
+            sed -e "s|__IMAGE__|$IMAGE_REPO:$IMAGE_TAG|g" -e "s|__APP_HOST__|$APP_HOST|g" "$f" > "rendered/$(basename "$f")"
+          done
+
+          kubectl apply -f rendered/service.yaml -f rendered/deployment.yaml \
+                        -f rendered/ingress.yaml -f rendered/hpa.yaml \
+                        -f rendered/pdb.yaml -f rendered/networkpolicy.yaml
+
+          # ServiceMonitor CRD exists only when monitoring is installed.
+          kubectl apply -f rendered/servicemonitor.yaml || echo "ServiceMonitor skipped (monitoring not installed)"
+
+          kubectl -n "$K8S_NAMESPACE" rollout status deployment/aui-devops-service --timeout=5m
+          kubectl -n "$K8S_NAMESPACE" get pods -l app=aui-devops-service -o wide
+        '''
+      }
+    }
+
+    stage('Smoke test (HTTPS)') {
+      steps {
+        sh '''
+          for i in $(seq 1 30); do
+            if curl -fsS "https://$APP_HOST/health"; then
+              echo; curl -fsS "https://$APP_HOST/"; echo
+              exit 0
+            fi
+            echo "waiting for https://$APP_HOST (certificate may still be issuing)..."; sleep 10
+          done
+          exit 1
+        '''
+      }
+    }
+  }
+
+  post {
+    success { echo "Deployed ${env.IMAGE_REPO}:${env.IMAGE_TAG} to https://${env.APP_HOST}" }
+    failure { echo 'Pipeline failed: check the stage logs above.' }
+  }
+}

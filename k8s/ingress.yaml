@@ -1,0 +1,28 @@
+# __APP_HOST__ is replaced by the pipeline (app.<ingress-ip>.sslip.io).
+# HTTPS only: Traefik redirects port 80 to 443, the route is bound to the
+# websecure entry point, and cert-manager issues a Let's Encrypt certificate.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aui-devops-service
+  namespace: devops
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - __APP_HOST__
+      secretName: aui-devops-service-tls
+  rules:
+    - host: __APP_HOST__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aui-devops-service
+                port:
+                  name: http
