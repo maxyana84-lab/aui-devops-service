@@ -15,7 +15,7 @@
 ## 2.2. Терминал: Google Cloud Shell (ничего устанавливать не нужно)
 
 Удобнее всего работать прямо в браузере, в **Cloud Shell**: там уже есть
-`gcloud`, `terraform`, `kubectl` и `git`, и вход в GCP выполнен автоматически.
+`gcloud`, `kubectl` и `git`, и вход в GCP выполнен автоматически.
 
 1. В консоли GCP нажми значок терминала `>_` справа сверху (**Activate Cloud Shell**).
 2. Внизу откроется терминал. Если спросит **Authorize**, нажми **Authorize**.
@@ -25,6 +25,15 @@
 gcloud config set project <PROJECT_ID>
 git clone https://github.com/maxyana84-lab/aui-devops-service.git
 cd aui-devops-service
+```
+
+Terraform в Cloud Shell может не быть. Установи его в домашнюю папку
+(она сохраняется, так что делать это нужно один раз):
+
+```bash
+bash scripts/install-terraform.sh
+export PATH="$HOME/bin:$PATH"
+terraform version
 ```
 
 Файлы в Cloud Shell (в том числе state-файлы Terraform) хранятся в домашней папке и
