@@ -82,7 +82,7 @@ pipeline {
                 --local context=app \
                 --local dockerfile=app \
                 --opt build-arg:APP_VERSION="$IMAGE_TAG" \
-                --output type=image,name="$IMAGE_REPO:$IMAGE_TAG,$IMAGE_REPO:latest",push=true
+                --output type=image,name="$IMAGE_REPO:$IMAGE_TAG",push=true
               rm -f "$HOME/.docker/config.json"
             '''
           }
