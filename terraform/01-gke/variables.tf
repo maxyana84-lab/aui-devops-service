@@ -33,8 +33,9 @@ variable "node_count_min" {
 }
 
 variable "node_count_max" {
-  type    = number
-  default = 3
+  description = "GCP free trial allows max 8 vCPUs at once: 2 x e2-standard-4 = 8"
+  type        = number
+  default     = 2
 }
 
 variable "master_authorized_cidrs" {
