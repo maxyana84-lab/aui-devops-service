@@ -15,7 +15,7 @@
 ## 2.2. Терминал: Google Cloud Shell (ничего устанавливать не нужно)
 
 Удобнее всего работать прямо в браузере, в **Cloud Shell**: там уже есть
-`gcloud`, `terraform`, `kubectl` и `git`, и вход в GCP выполнен автоматически.
+`gcloud`, `kubectl` и `git`, и вход в GCP выполнен автоматически.
 
 1. В консоли GCP нажми значок терминала `>_` справа сверху (**Activate Cloud Shell**).
 2. Внизу откроется терминал. Если спросит **Authorize**, нажми **Authorize**.
@@ -25,6 +25,16 @@
 gcloud config set project <PROJECT_ID>
 git clone https://github.com/maxyana84-lab/aui-devops-service.git
 cd aui-devops-service
+```
+
+Terraform в Cloud Shell нет: вместо него стоит заглушка, которая только печатает
+инструкцию по установке (и `apt install` её не убирает). Установи настоящий Terraform
+в домашнюю папку (она сохраняется, так что это делается один раз):
+
+```bash
+bash scripts/install-terraform.sh
+source ~/.bashrc && hash -r
+terraform version        # должно показать "Terraform v1.17.3"
 ```
 
 Файлы в Cloud Shell (в том числе state-файлы Terraform) хранятся в домашней папке и
@@ -45,7 +55,16 @@ cd aui-devops-service
 ```
 </details>
 
-## 2.5. Создать кластер (Terraform, этап 1)
+## 2.3. Включить API (один раз)
+
+В новом проекте нужные сервисы GCP выключены. Включи их (займёт около минуты):
+
+```bash
+gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com \
+  iam.googleapis.com compute.googleapis.com container.googleapis.com
+```
+
+## 2.4. Создать кластер (Terraform, этап 1)
 
 ```bash
 cd terraform/01-gke
@@ -66,7 +85,7 @@ terraform output -raw get_credentials_command | bash
 kubectl get nodes
 ```
 
-## 2.6. Установить Traefik, cert-manager, Jenkins, мониторинг (этап 2)
+## 2.5. Установить Traefik, cert-manager, Jenkins, мониторинг (этап 2)
 
 ```bash
 cd ../02-platform
@@ -78,7 +97,7 @@ terraform output                          # адреса Jenkins, сервиса
 terraform output -raw jenkins_admin_password; echo
 ```
 
-## 2.7. Секреты для Jenkins (токены не попадают ни в Git, ни в Terraform)
+## 2.6. Секреты для Jenkins (токены не попадают ни в Git, ни в Terraform)
 
 Docker Hub (вставь токен, когда терминал попросит; символы видны не будут):
 
@@ -90,7 +109,7 @@ kubectl -n jenkins label secret dockerhub jenkins.io/credentials-type=usernamePa
 unset DH_TOKEN
 ```
 
-Токен для вебхука GitHub (его же вставишь в GitHub в шаге 2.8):
+Токен для вебхука GitHub (его же вставишь в GitHub в шаге 2.7):
 
 ```bash
 WEBHOOK_TOKEN=$(openssl rand -hex 20); echo "$WEBHOOK_TOKEN"
@@ -98,7 +117,7 @@ kubectl -n jenkins create secret generic github-webhook-token --from-literal=tex
 kubectl -n jenkins label secret github-webhook-token jenkins.io/credentials-type=secretText
 ```
 
-## 2.8. Вебхук GitHub → Jenkins (запуск CI/CD при merge PR)
+## 2.7. Вебхук GitHub → Jenkins (запуск CI/CD при merge PR)
 
 1. В репозитории GitHub: **Settings → Webhooks → Add webhook**
 2. **Payload URL:** `https://jenkins.<ip>.sslip.io/generic-webhook-trigger/invoke?token=<WEBHOOK_TOKEN>`
@@ -106,7 +125,7 @@ kubectl -n jenkins label secret github-webhook-token jenkins.io/credentials-type
 4. **Which events:** *Let me select individual events* → только **Pull requests**
 5. **Add webhook**
 
-## 2.9. Первый запуск
+## 2.8. Первый запуск
 
 1. Открой Jenkins (`terraform output jenkins_url`), логин `admin`.
 2. Там уже есть три задачи: `app-ci-cd`, `app-scale`, `app-inject-file`.
