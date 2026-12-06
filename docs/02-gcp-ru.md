@@ -27,13 +27,14 @@ git clone https://github.com/maxyana84-lab/aui-devops-service.git
 cd aui-devops-service
 ```
 
-Terraform в Cloud Shell может не быть. Установи его в домашнюю папку
-(она сохраняется, так что делать это нужно один раз):
+Terraform в Cloud Shell нет: вместо него стоит заглушка, которая только печатает
+инструкцию по установке (и `apt install` её не убирает). Установи настоящий Terraform
+в домашнюю папку (она сохраняется, так что это делается один раз):
 
 ```bash
 bash scripts/install-terraform.sh
-export PATH="$HOME/bin:$PATH"
-terraform version
+source ~/.bashrc && hash -r
+terraform version        # должно показать "Terraform v1.17.3"
 ```
 
 Файлы в Cloud Shell (в том числе state-файлы Terraform) хранятся в домашней папке и
