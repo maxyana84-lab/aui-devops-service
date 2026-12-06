@@ -5,7 +5,7 @@
 У тебя уже есть аккаунт GitHub `maxyana84-lab`, поэтому регистрироваться не нужно.
 
 1. Открой https://github.com/new
-2. **Repository name:** `aui-devops-assignment`
+2. **Repository name:** `aui-devops-service`
 3. Выбери **Public**.
 4. Галочки "Add a README", ".gitignore" и "license" **не ставь**: репозиторий должен быть пустым, код я залью сам.
 5. Нажми **Create repository**.
