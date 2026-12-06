@@ -1,0 +1,14 @@
+# Prometheus (kube-prometheus-stack) scrapes /metrics every 15s.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: aui-devops-service
+  namespace: devops
+spec:
+  selector:
+    matchLabels:
+      app: aui-devops-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

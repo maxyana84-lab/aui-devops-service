@@ -1,0 +1,21 @@
+# Only Traefik (ingress) and Prometheus (monitoring) may reach the pods.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: aui-devops-service
+  namespace: devops
+spec:
+  podSelector:
+    matchLabels:
+      app: aui-devops-service
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - port: 8080

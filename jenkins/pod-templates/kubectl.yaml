@@ -1,0 +1,20 @@
+# Dynamic agent for pipelines B and C (kubectl only).
+apiVersion: v1
+kind: Pod
+spec:
+  serviceAccountName: jenkins-deployer
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  containers:
+    - name: kubectl
+      image: alpine/k8s:1.36.7  # kubectl + curl + git
+      command: ["sleep"]
+      args: ["infinity"]
+      env:
+        - name: HOME
+          value: /tmp
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }

@@ -1,0 +1,84 @@
+// Pipeline C: inject a file, whose content is a Jenkins parameter, into the
+// filesystem of every pod of the deployment. The content is stored in the
+// `injected-files` ConfigMap, mounted read-only at /app/injected; Kubernetes
+// syncs the change into running pods, and new pods get it too.
+import groovy.json.JsonOutput
+
+pipeline {
+  agent {
+    kubernetes {
+      yamlFile 'jenkins/pod-templates/kubectl.yaml'
+      defaultContainer 'kubectl'
+    }
+  }
+
+  parameters {
+    string(name: 'FILE_NAME', defaultValue: 'message.txt', description: 'File name (letters, digits, . _ -). It appears as /app/injected/<FILE_NAME>')
+    text(name: 'FILE_CONTENT', defaultValue: 'Hello from Jenkins!', description: 'Content of the file')
+    booleanParam(name: 'RESTART_PODS', defaultValue: false, description: 'Restart pods right away instead of waiting for the ConfigMap sync (~1 min)')
+  }
+
+  options {
+    timestamps()
+    timeout(time: 15, unit: 'MINUTES')
+    disableConcurrentBuilds()
+  }
+
+  stages {
+    stage('Validate parameters') {
+      steps {
+        script {
+          if (!(params.FILE_NAME ==~ /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$/)) {
+            error "Invalid FILE_NAME '${params.FILE_NAME}'"
+          }
+          if (params.FILE_CONTENT.getBytes('UTF-8').length > 512 * 1024) {
+            error 'FILE_CONTENT is larger than 512 KiB'
+          }
+          currentBuild.displayName = "#${env.BUILD_NUMBER} ${params.FILE_NAME}"
+        }
+      }
+    }
+
+    stage('Update ConfigMap') {
+      steps {
+        script {
+          // Built in Groovy and written to a file: the content never passes
+          // through the shell, so special characters cannot break the command.
+          writeFile file: 'patch.json',
+                    text: JsonOutput.toJson([data: [(params.FILE_NAME): params.FILE_CONTENT]])
+        }
+        sh '''
+          kubectl -n "$K8S_NAMESPACE" get configmap injected-files >/dev/null 2>&1 \
+            || kubectl -n "$K8S_NAMESPACE" create configmap injected-files
+          kubectl -n "$K8S_NAMESPACE" patch configmap injected-files --type merge --patch-file patch.json
+        '''
+      }
+    }
+
+    stage('Restart pods') {
+      when { expression { params.RESTART_PODS } }
+      steps {
+        sh '''
+          kubectl -n "$K8S_NAMESPACE" rollout restart deployment/aui-devops-service
+          kubectl -n "$K8S_NAMESPACE" rollout status deployment/aui-devops-service --timeout=5m
+        '''
+      }
+    }
+
+    stage('Verify inside the pods') {
+      steps {
+        sh '''
+          # Each request lands on a random pod; check it is visible via the API.
+          for i in $(seq 1 24); do
+            if curl -fsS "https://$APP_HOST/files/$FILE_NAME" -o result.json; then
+              echo "File is present in the pods:"; cat result.json; echo
+              exit 0
+            fi
+            echo "waiting for the ConfigMap to sync into the pods..."; sleep 5
+          done
+          exit 1
+        '''
+      }
+    }
+  }
+}
