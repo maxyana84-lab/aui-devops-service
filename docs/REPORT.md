@@ -19,7 +19,7 @@ from the running environment. Screenshots are in [`docs/screenshots/`](screensho
 | 1 | Kubernetes cluster as IaC (Terraform, GCP) | [`terraform/01-gke`](../terraform/01-gke), [`terraform/02-platform`](../terraform/02-platform) | [state](state/), [14](screenshots/14-terraform-01-gke-outputs.jpg), [15](screenshots/15-terraform-02-platform-state.jpg) |
 | 2 | Dockerfile for the service | [`app/Dockerfile`](../app/Dockerfile) | [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg) (build & push stage) |
 | 3 | Jenkins installed on the cluster | `helm_release.jenkins` in [`02-platform/main.tf`](../terraform/02-platform/main.tf), [`values/jenkins.yaml`](../terraform/02-platform/values/jenkins.yaml) | [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [07](screenshots/07-jenkins-app-scale-stage-view.jpg), [09](screenshots/09-jenkins-app-inject-file-stage-view.jpg) |
-| 3a | CI/CD pipeline on PR merge to main: build, push to private Docker Hub repo, deploy to `devops` | [`jenkins/Jenkinsfile.cicd`](../jenkins/Jenkinsfile.cicd) | [log](logs/app-ci-cd-9.log), [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [04](screenshots/04-rest-root.jpg) |
+| 3a | CI/CD pipeline on PR merge to main: build, push to private Docker Hub repo, deploy to `devops` | [`jenkins/Jenkinsfile.cicd`](../jenkins/Jenkinsfile.cicd) | [16](screenshots/16-jenkins-app-ci-cd-auto-triggered-by-merge.jpg), [log](logs/app-ci-cd-9.log), [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [04](screenshots/04-rest-root.jpg) |
 | 3b | Pipeline: set replicas and image tag | [`jenkins/Jenkinsfile.scale`](../jenkins/Jenkinsfile.scale) | [log](logs/app-scale-2.log), [07](screenshots/07-jenkins-app-scale-stage-view.jpg), [08](screenshots/08-kubectl-pods-3-replicas.jpg) |
 | 3c | Pipeline: inject a file into the pods, with content from a parameter | [`jenkins/Jenkinsfile.inject`](../jenkins/Jenkinsfile.inject) | [log](logs/app-inject-file-1.log), [09](screenshots/09-jenkins-app-inject-file-stage-view.jpg), [10](screenshots/10-rest-files-injected.jpg) |
 | 4 | Service reachable over HTTPS only | [`k8s/ingress.yaml`](../k8s/ingress.yaml), [`values/traefik.yaml`](../terraform/02-platform/values/traefik.yaml), [`charts/cluster-issuer`](../terraform/02-platform/charts/cluster-issuer) | [03](screenshots/03-cloudshell-secret-patched-and-ingress.jpg), [04](screenshots/04-rest-root.jpg)–[06](screenshots/06-rest-items.jpg), [10](screenshots/10-rest-files-injected.jpg) |
@@ -83,6 +83,9 @@ read by the kubernetes-credentials-provider plugin. None are stored in Jenkins o
 - **Stages:** Checkout, unit tests (pytest), build and push of `maxyana/aui-devops-service:<build>-<sha>` to the
   **private** Docker Hub repository, deploy to the `devops` namespace (manifests with the image tag substituted,
   `kubectl rollout status`), then a smoke test over HTTPS.
+- [16](screenshots/16-jenkins-app-ci-cd-auto-triggered-by-merge.jpg) shows builds #10 and #11 started automatically by
+  the webhook when PRs 5 and 6 were merged into `main`. #10 failed its smoke test while old pods were terminating.
+  PR 6 fixed that with a `preStop` delay and a stricter smoke test, and #11 is green end to end.
 - [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg) shows the stage view: all stages are green.
 - [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg) shows the console output of the unit tests stage.
 - [04](screenshots/04-rest-root.jpg) shows `/`, which returns the deployed `version` (`<build>-<sha>`) and the pod name.
