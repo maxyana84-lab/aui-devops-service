@@ -1,0 +1,1624 @@
+# data.google_client_config.current:
+data "google_client_config" "current" {
+    access_token   = (sensitive value)
+    default_labels = {}
+    id             = "projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/zones/"
+    project        = "project-bf409b18-d41f-4693-bcb"
+    region         = "europe-west1"
+    zone           = null
+}
+
+# data.google_compute_address.ingress:
+data "google_compute_address" "ingress" {
+    address       = "34.140.226.24"
+    address_id    = "6254538774864754518"
+    address_type  = "EXTERNAL"
+    id            = "projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/addresses/aui-devops-ingress-ip"
+    name          = "aui-devops-ingress-ip"
+    network       = null
+    network_tier  = "PREMIUM"
+    prefix_length = 0
+    project       = "project-bf409b18-d41f-4693-bcb"
+    purpose       = null
+    region        = "europe-west1"
+    self_link     = "https://www.googleapis.com/compute/v1/projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/addresses/aui-devops-ingress-ip"
+    status        = "RESERVED"
+    subnetwork    = null
+}
+
+# data.google_container_cluster.this:
+data "google_container_cluster" "this" {
+    addons_config                            = [
+        {
+            agent_sandbox_config                  = []
+            cloudrun_config                       = []
+            config_connector_config               = []
+            dns_cache_config                      = [
+                {
+                    enabled = true
+                },
+            ]
+            gce_persistent_disk_csi_driver_config = [
+                {
+                    enabled = true
+                },
+            ]
+            gcp_filestore_csi_driver_config       = [
+                {
+                    enabled = true
+                },
+            ]
+            gcs_fuse_csi_driver_config            = []
+            gke_backup_agent_config               = []
+            high_scale_checkpointing_config       = []
+            horizontal_pod_autoscaling            = []
+            http_load_balancing                   = [
+                {
+                    disabled = true
+                },
+            ]
+            lustre_csi_driver_config              = []
+            network_policy_config                 = [
+                {
+                    disabled = true
+                },
+            ]
+            node_readiness_config                 = [
+                {
+                    enabled = false
+                },
+            ]
+            parallelstore_csi_driver_config       = []
+            pod_snapshot_config                   = []
+            ray_operator_config                   = []
+            slice_controller_config               = []
+            slurm_operator_config                 = [
+                {
+                    enabled = false
+                },
+            ]
+            stateful_ha_config                    = []
+        },
+    ]
+    anonymous_authentication_config          = [
+        {
+            mode = "LIMITED"
+        },
+    ]
+    authenticator_groups_config              = []
+    autopilot_privileged_admission           = []
+    binary_authorization                     = [
+        {
+            enabled         = false
+            evaluation_mode = null
+        },
+    ]
+    cluster_autoscaling                      = [
+        {
+            auto_provisioning_defaults    = [
+                {
+                    boot_disk_kms_key        = null
+                    disk_size                = 0
+                    disk_type                = null
+                    image_type               = "COS_CONTAINERD"
+                    management               = [
+                        {
+                            auto_repair     = true
+                            auto_upgrade    = true
+                            upgrade_options = []
+                        },
+                    ]
+                    min_cpu_platform         = null
+                    oauth_scopes             = [
+                        "https://www.googleapis.com/auth/devstorage.read_only",
+                        "https://www.googleapis.com/auth/logging.write",
+                        "https://www.googleapis.com/auth/monitoring",
+                        "https://www.googleapis.com/auth/service.management.readonly",
+                        "https://www.googleapis.com/auth/servicecontrol",
+                        "https://www.googleapis.com/auth/trace.append",
+                    ]
+                    service_account          = "default"
+                    shielded_instance_config = []
+                    upgrade_settings         = []
+                },
+            ]
+            auto_provisioning_locations   = []
+            autoscaling_profile           = "BALANCED"
+            default_compute_class_enabled = false
+            enabled                       = false
+            resource_limits               = []
+        },
+    ]
+    cluster_ipv4_cidr                        = "10.20.0.0/16"
+    confidential_nodes                       = []
+    control_plane_endpoints_config           = [
+        {
+            dns_endpoint_config = [
+                {
+                    allow_external_traffic    = false
+                    enable_k8s_certs_via_dns  = false
+                    enable_k8s_tokens_via_dns = false
+                    endpoint                  = "gke-94cbe81fe4914ede8f9843441616cf67af96-788914266658.europe-west1-b.gke.goog"
+                },
+            ]
+            ip_endpoints_config = [
+                {
+                    enabled = true
+                },
+            ]
+        },
+    ]
+    cost_management_config                   = []
+    database_encryption                      = [
+        {
+            key_name = null
+            state    = "DECRYPTED"
+        },
+    ]
+    datapath_provider                        = "ADVANCED_DATAPATH"
+    default_max_pods_per_node                = 110
+    default_snat_status                      = [
+        {
+            disabled = false
+        },
+    ]
+    deletion_policy                          = "DELETE"
+    description                              = null
+    disable_l4_lb_firewall_reconciliation    = false
+    dns_config                               = []
+    effective_labels                         = {
+        "goog-terraform-provisioned" = "true"
+    }
+    emulated_version                         = null
+    enable_autopilot                         = false
+    enable_cilium_clusterwide_network_policy = false
+    enable_fqdn_network_policy               = false
+    enable_intranode_visibility              = false
+    enable_k8s_beta_apis                     = []
+    enable_kubernetes_alpha                  = false
+    enable_l4_ilb_subsetting                 = false
+    enable_legacy_abac                       = false
+    enable_multi_networking                  = false
+    enable_shielded_nodes                    = true
+    enable_tpu                               = false
+    endpoint                                 = "34.140.89.40"
+    enterprise_config                        = [
+        {
+            cluster_tier = "STANDARD"
+            desired_tier = null
+        },
+    ]
+    fleet                                    = []
+    gateway_api_config                       = []
+    gke_auto_upgrade_config                  = []
+    id                                       = "projects/project-bf409b18-d41f-4693-bcb/locations/europe-west1-b/clusters/aui-devops"
+    identity_service_config                  = []
+    in_transit_encryption_config             = null
+    initial_node_count                       = 1
+    ip_allocation_policy                     = [
+        {
+            additional_ip_ranges_config   = []
+            additional_pod_ranges_config  = []
+            auto_ipam_config              = []
+            cluster_ipv4_cidr_block       = "10.20.0.0/16"
+            cluster_secondary_range_name  = "pods"
+            network_tier_config           = [
+                {
+                    network_tier = "NETWORK_TIER_DEFAULT"
+                },
+            ]
+            pod_cidr_overprovision_config = [
+                {
+                    disabled = false
+                },
+            ]
+            services_ipv4_cidr_block      = "10.30.0.0/20"
+            services_secondary_range_name = "services"
+            stack_type                    = "IPV4"
+        },
+    ]
+    label_fingerprint                        = "78cdf2f6"
+    location                                 = "europe-west1-b"
+    logging_config                           = [
+        {
+            enable_components = [
+                "SYSTEM_COMPONENTS",
+                "WORKLOADS",
+            ]
+        },
+    ]
+    logging_service                          = "logging.googleapis.com/kubernetes"
+    maintenance_policy                       = []
+    managed_opentelemetry_config             = []
+    master_auth                              = [
+        {
+            client_certificate        = null
+            client_certificate_config = [
+                {
+                    issue_client_certificate = false
+                },
+            ]
+            client_key                = null
+            cluster_ca_certificate    = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVMVENDQXBXZ0F3SUJBZ0lSQVBxK1lPNGkrd09vTGhoM0hSbXZPUGN3RFFZSktvWklodmNOQVFFTEJRQXcKTHpFdE1Dc0dBMVVFQXhNa01XRmhNakpqTnpJdFpEUmhNeTAwT0RWakxUazBNemN0TkRFeVptSmxNelV3TnpobQpNQ0FYRFRJMk1USXdOakU1TkRjek5Wb1lEekl3TlRZeE1USTRNakEwTnpNMVdqQXZNUzB3S3dZRFZRUURFeVF4CllXRXlNbU0zTWkxa05HRXpMVFE0TldNdE9UUXpOeTAwTVRKbVltVXpOVEEzT0dZd2dnR2lNQTBHQ1NxR1NJYjMKRFFFQkFRVUFBNElCandBd2dnR0tBb0lCZ1FDNm8yVlFYRHJDdkJDMmwvQkUvTm9HYlpETGpIUjR2Y2JYbkpSaQp4T2drK1V5cnV1bkhOUFdzYTlKRlMwcXJXajdnVkRvdVozcG92YTEyR0UrNkpjVlZuSHo2RTNrOHd5QUgrNXdDCmlqbmY2YVpwdjlQTS92UkZIRkRrdlhKQXNGUXF3OHJtQTBLM1VQejgxWVlQYXF6NzdkcXdMbS83NjZkblpRNTkKOUNHVTF3TVd2NXZ5WXNBc1lpU1RXbXhNNHBvUXd1OHIrVkcvSi9laFpMSU5SdlRGUGNsZ1FmTTdFSWdoRlZKbwp1RG01b1k4d21aWlUxMTNtSyt4cG9Nb0RHZ0tyZGpDYUNuUVFsUk1MVW9KUnNTbXB3QkljKzBsKzNaamRPdEJvCkRiczZXTUNxZkNjL0s2VktzNWh3cUR5RHFGc3hJSE1zV2ZGNVB1c3E2Qzd4WG5ValdBYVo0bmxsT09xZUhCcEwKZ0xJOE5tL0hFWkdZMG92S1MveHV6czIvYlI3RVgyYTBnSkoxVm1yMTF6QkoxM1dsMEQ4RjJ4Y1N4UzlBVEFkMAp3bUJ3UWtseFMwb2tqSGFnbnlaYnZnSW1aQlQvVGc5SW0weURFU1hWWURiRkpNQktaMkpMQzMwT1JVZm5jaUdICm1FMVdrZjZIbjAxK1JRNi85cGtDRTJzVEsxVUNBd0VBQWFOQ01FQXdEZ1lEVlIwUEFRSC9CQVFEQWdJRU1BOEcKQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGQWxqTmlGc09XZVRmblJ3Y0hHL1JuKzNHSlllTUEwRwpDU3FHU0liM0RRRUJDd1VBQTRJQmdRQXJYaVJwSlJHSlMvSkRrTWpNMFE4NDNBbHpOd3hGcVhxdC9wTFZSRjA3Ckl5VkJ4TC9KVkJpSHhpa2tTTkRXendmbnB0aUlhcElJMHJqZHJSMTN2K2l6aThvNVRhbVVQZEdTNWNCM1A0RjEKM011QzdxMjNlK2pUb0tDbTNORzVPUnUrRFNZTFZFT2FoK2xFTFFVNDN3VDlQWklDWVRQRk1YUDZDRm1WVnBxeQpzbWVvNG1HTld6ZHhKc1B3dnZ5aEtOVngrRi93cTBWcWJ0bjFFQlFYTCtFTll4M1ByTDVvNzJYK0pwM00xZDBrCnMydU9HMFM5MHBvSFFDVEdHL1FVUHA3eW9YTjJ1dkhoNEhEWm10SzREQkpMRDlzNnMxdGxkU2ZEbkY3cTg2YU0KTzJFWjBrQXExM2M4QldXazA4YkZ6V3ZTdSs5V0o2MkdlWWlRQk14SmRmN1hZc0VKRnltYUZ3Vllsb0F2Z21vagoyUXFPbzVRbTNvb2JlQnJKZEFrNWlGelRLTDQ4bENPTGRvMmJ0YW5UTlVYckVIcW1obUNGYmxIU1JkcVIyTlhTCm5yb0hnMkh6M0tqaytONDl0QVVLKy9xV3NUcm5hL2FzaTBTM3lKdWdVTWQxU0xOd3FJaVQ0VjN5MEQ0ZXFTZ2QKRXZnaWZNMnBLZnQ4WTZqRnZQZ0U1M3c9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+        },
+    ]
+    master_authorized_networks_config        = [
+        {
+            cidr_blocks                          = [
+                {
+                    cidr_block   = "0.0.0.0/0"
+                    display_name = "allowed-0"
+                },
+            ]
+            gcp_public_cidrs_access_enabled      = false
+            private_endpoint_enforcement_enabled = true
+        },
+    ]
+    master_version                           = "1.36.4-gke.2377003"
+    mesh_certificates                        = []
+    monitoring_config                        = [
+        {
+            advanced_datapath_observability_config = [
+                {
+                    enable_metrics = false
+                    enable_relay   = false
+                },
+            ]
+            enable_components                      = [
+                "CADVISOR",
+                "DAEMONSET",
+                "DCGM",
+                "DEPLOYMENT",
+                "HPA",
+                "JOBSET",
+                "KUBELET",
+                "POD",
+                "STATEFULSET",
+                "STORAGE",
+                "SYSTEM_COMPONENTS",
+            ]
+            managed_prometheus                     = [
+                {
+                    auto_monitoring_config = []
+                    enabled                = true
+                },
+            ]
+        },
+    ]
+    monitoring_service                       = "monitoring.googleapis.com/kubernetes"
+    name                                     = "aui-devops"
+    network                                  = "projects/project-bf409b18-d41f-4693-bcb/global/networks/aui-devops-vpc"
+    network_performance_config               = []
+    network_policy                           = [
+        {
+            enabled  = false
+            provider = "PROVIDER_UNSPECIFIED"
+        },
+    ]
+    networking_mode                          = "VPC_NATIVE"
+    node_config                              = [
+        {
+            advanced_machine_features          = []
+            boot_disk                          = [
+                {
+                    disk_type              = "pd-balanced"
+                    provisioned_iops       = 0
+                    provisioned_throughput = 0
+                    size_gb                = 50
+                },
+            ]
+            boot_disk_kms_key                  = null
+            confidential_nodes                 = []
+            containerd_config                  = []
+            disk_size_gb                       = 50
+            disk_type                          = "pd-balanced"
+            effective_taints                   = []
+            enable_confidential_storage        = false
+            ephemeral_storage_local_ssd_config = []
+            fast_socket                        = []
+            flex_start                         = false
+            gcfs_config                        = []
+            gpudirect_strategy                 = null
+            guest_accelerator                  = []
+            gvnic                              = []
+            image_type                         = "COS_CONTAINERD"
+            kubelet_config                     = [
+                {
+                    allowed_unsafe_sysctls                      = []
+                    container_log_max_files                     = 0
+                    container_log_max_size                      = null
+                    cpu_cfs_quota                               = false
+                    cpu_cfs_quota_period                        = null
+                    cpu_manager_policy                          = null
+                    crash_loop_back_off                         = []
+                    eviction_max_pod_grace_period_seconds       = 0
+                    eviction_minimum_reclaim                    = []
+                    eviction_soft                               = []
+                    eviction_soft_grace_period                  = []
+                    image_gc_high_threshold_percent             = 0
+                    image_gc_low_threshold_percent              = 0
+                    image_maximum_gc_age                        = null
+                    image_minimum_gc_age                        = null
+                    insecure_kubelet_readonly_port_enabled      = "FALSE"
+                    max_parallel_image_pulls                    = 3
+                    memory_manager                              = []
+                    pod_pids_limit                              = 0
+                    shutdown_grace_period_critical_pods_seconds = 0
+                    shutdown_grace_period_seconds               = 0
+                    single_process_oom_kill                     = false
+                    topology_manager                            = []
+                },
+            ]
+            labels                             = {
+                "role" = "general"
+            }
+            linux_node_config                  = []
+            local_nvme_ssd_block_config        = []
+            local_ssd_count                    = 0
+            local_ssd_encryption_mode          = null
+            logging_variant                    = "DEFAULT"
+            machine_type                       = "e2-standard-4"
+            max_run_duration                   = null
+            metadata                           = {
+                "disable-legacy-endpoints" = "true"
+            }
+            min_cpu_platform                   = null
+            node_group                         = null
+            node_image_config                  = [
+                {
+                    image         = "gke-1364-gke2377003-cos-129-19506-505-8-c-pre"
+                    image_project = "gke-node-images"
+                },
+            ]
+            oauth_scopes                       = [
+                "https://www.googleapis.com/auth/cloud-platform",
+            ]
+            preemptible                        = false
+            reservation_affinity               = []
+            resource_labels                    = {
+                "goog-gke-node-pool-provisioning-model" = "on-demand"
+            }
+            resource_manager_tags              = {}
+            sandbox_config                     = []
+            secondary_boot_disks               = []
+            service_account                    = "aui-devops-nodes@project-bf409b18-d41f-4693-bcb.iam.gserviceaccount.com"
+            shielded_instance_config           = [
+                {
+                    enable_integrity_monitoring = true
+                    enable_secure_boot          = true
+                },
+            ]
+            sole_tenant_config                 = []
+            spot                               = false
+            storage_pools                      = []
+            tags                               = []
+            taint                              = []
+            taint_config                       = []
+            windows_node_config                = [
+                {
+                    osversion = null
+                },
+            ]
+            workload_metadata_config           = [
+                {
+                    mode = "GKE_METADATA"
+                },
+            ]
+        },
+    ]
+    node_creation_config                     = [
+        {
+            node_creation_mode = "VIA_KUBELET"
+        },
+    ]
+    node_locations                           = []
+    node_pool                                = [
+        {
+            autoscaling                 = [
+                {
+                    location_policy      = "BALANCED"
+                    max_node_count       = 2
+                    min_node_count       = 1
+                    total_max_node_count = 0
+                    total_min_node_count = 0
+                },
+            ]
+            best_effort_provisioning    = []
+            ignore_node_count_changes   = false
+            initial_node_count          = 0
+            instance_group_urls         = [
+                "https://www.googleapis.com/compute/v1/projects/project-bf409b18-d41f-4693-bcb/zones/europe-west1-b/instanceGroupManagers/gke-aui-devops-default-pool-70ff11d7-grp",
+            ]
+            maintenance_policy          = []
+            managed_instance_group_urls = [
+                "https://www.googleapis.com/compute/v1/projects/project-bf409b18-d41f-4693-bcb/zones/europe-west1-b/instanceGroups/gke-aui-devops-default-pool-70ff11d7-grp",
+            ]
+            management                  = [
+                {
+                    auto_repair  = true
+                    auto_upgrade = true
+                },
+            ]
+            max_pods_per_node           = 110
+            name                        = "default-pool"
+            name_prefix                 = null
+            network_config              = [
+                {
+                    accelerator_network_profile     = null
+                    additional_node_network_configs = []
+                    additional_pod_network_configs  = []
+                    create_pod_range                = false
+                    enable_private_nodes            = true
+                    network_performance_config      = []
+                    pod_cidr_overprovision_config   = []
+                    pod_ipv4_cidr_block             = "10.20.0.0/16"
+                    pod_range                       = "pods"
+                    subnetwork                      = "projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/subnetworks/aui-devops-nodes"
+                },
+            ]
+            node_config                 = [
+                {
+                    advanced_machine_features          = []
+                    boot_disk                          = [
+                        {
+                            disk_type              = "pd-balanced"
+                            provisioned_iops       = 0
+                            provisioned_throughput = 0
+                            size_gb                = 50
+                        },
+                    ]
+                    boot_disk_kms_key                  = null
+                    confidential_nodes                 = []
+                    containerd_config                  = []
+                    disk_size_gb                       = 50
+                    disk_type                          = "pd-balanced"
+                    effective_taints                   = []
+                    enable_confidential_storage        = false
+                    ephemeral_storage_local_ssd_config = []
+                    fast_socket                        = []
+                    flex_start                         = false
+                    gcfs_config                        = []
+                    gpudirect_strategy                 = null
+                    guest_accelerator                  = []
+                    gvnic                              = []
+                    image_type                         = "COS_CONTAINERD"
+                    kubelet_config                     = [
+                        {
+                            allowed_unsafe_sysctls                      = []
+                            container_log_max_files                     = 0
+                            container_log_max_size                      = null
+                            cpu_cfs_quota                               = false
+                            cpu_cfs_quota_period                        = null
+                            cpu_manager_policy                          = null
+                            crash_loop_back_off                         = []
+                            eviction_max_pod_grace_period_seconds       = 0
+                            eviction_minimum_reclaim                    = []
+                            eviction_soft                               = []
+                            eviction_soft_grace_period                  = []
+                            image_gc_high_threshold_percent             = 0
+                            image_gc_low_threshold_percent              = 0
+                            image_maximum_gc_age                        = null
+                            image_minimum_gc_age                        = null
+                            insecure_kubelet_readonly_port_enabled      = "FALSE"
+                            max_parallel_image_pulls                    = 3
+                            memory_manager                              = []
+                            pod_pids_limit                              = 0
+                            shutdown_grace_period_critical_pods_seconds = 0
+                            shutdown_grace_period_seconds               = 0
+                            single_process_oom_kill                     = false
+                            topology_manager                            = []
+                        },
+                    ]
+                    labels                             = {
+                        "role" = "general"
+                    }
+                    linux_node_config                  = []
+                    local_nvme_ssd_block_config        = []
+                    local_ssd_count                    = 0
+                    local_ssd_encryption_mode          = null
+                    logging_variant                    = "DEFAULT"
+                    machine_type                       = "e2-standard-4"
+                    max_run_duration                   = null
+                    metadata                           = {
+                        "disable-legacy-endpoints" = "true"
+                    }
+                    min_cpu_platform                   = null
+                    node_group                         = null
+                    node_image_config                  = [
+                        {
+                            image         = "gke-1364-gke2377003-cos-129-19506-505-8-c-pre"
+                            image_project = "gke-node-images"
+                        },
+                    ]
+                    oauth_scopes                       = [
+                        "https://www.googleapis.com/auth/cloud-platform",
+                    ]
+                    preemptible                        = false
+                    reservation_affinity               = []
+                    resource_labels                    = {
+                        "goog-gke-node-pool-provisioning-model" = "on-demand"
+                    }
+                    resource_manager_tags              = {}
+                    sandbox_config                     = []
+                    secondary_boot_disks               = []
+                    service_account                    = "aui-devops-nodes@project-bf409b18-d41f-4693-bcb.iam.gserviceaccount.com"
+                    shielded_instance_config           = [
+                        {
+                            enable_integrity_monitoring = true
+                            enable_secure_boot          = true
+                        },
+                    ]
+                    sole_tenant_config                 = []
+                    spot                               = false
+                    storage_pools                      = []
+                    tags                               = []
+                    taint                              = []
+                    taint_config                       = []
+                    windows_node_config                = [
+                        {
+                            osversion = null
+                        },
+                    ]
+                    workload_metadata_config           = [
+                        {
+                            mode = "GKE_METADATA"
+                        },
+                    ]
+                },
+            ]
+            node_count                  = 1
+            node_drain_config           = []
+            node_locations              = [
+                "europe-west1-b",
+            ]
+            placement_policy            = []
+            queued_provisioning         = []
+            upgrade_settings            = [
+                {
+                    blue_green_settings = []
+                    max_surge           = 1
+                    max_unavailable     = 0
+                    strategy            = "SURGE"
+                },
+            ]
+            version                     = "1.36.4-gke.2377003"
+        },
+    ]
+    node_pool_auto_config                    = [
+        {
+            linux_node_config     = []
+            network_tags          = []
+            node_kubelet_config   = [
+                {
+                    insecure_kubelet_readonly_port_enabled = "FALSE"
+                },
+            ]
+            resource_manager_tags = {}
+        },
+    ]
+    node_pool_defaults                       = [
+        {
+            node_config_defaults = [
+                {
+                    containerd_config                      = []
+                    gcfs_config                            = []
+                    insecure_kubelet_readonly_port_enabled = "FALSE"
+                    logging_variant                        = "DEFAULT"
+                },
+            ]
+        },
+    ]
+    node_version                             = "1.36.4-gke.2377003"
+    notification_config                      = [
+        {
+            pubsub = [
+                {
+                    enabled = false
+                    filter  = []
+                    topic   = null
+                },
+            ]
+        },
+    ]
+    pod_autoscaling                          = [
+        {
+            hpa_profile = "PERFORMANCE"
+        },
+    ]
+    private_cluster_config                   = [
+        {
+            enable_private_endpoint     = false
+            enable_private_nodes        = true
+            master_global_access_config = [
+                {
+                    enabled = false
+                },
+            ]
+            master_ipv4_cidr_block      = "172.16.0.0/28"
+            peering_name                = null
+            private_endpoint            = "172.16.0.2"
+            private_endpoint_subnetwork = "projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/subnetworks/gke-aui-devops-4f19c256-pe-subnet"
+            public_endpoint             = "34.140.89.40"
+        },
+    ]
+    private_ipv6_google_access               = null
+    project                                  = "project-bf409b18-d41f-4693-bcb"
+    rbac_binding_config                      = [
+        {
+            enable_insecure_binding_system_authenticated   = true
+            enable_insecure_binding_system_unauthenticated = true
+        },
+    ]
+    release_channel                          = [
+        {
+            channel = "REGULAR"
+        },
+    ]
+    resource_labels                          = {
+        "goog-terraform-provisioned" = "true"
+    }
+    resource_usage_export_config             = []
+    schedule_upgrade_config                  = []
+    secret_manager_config                    = [
+        {
+            enabled         = false
+            rotation_config = []
+        },
+    ]
+    secret_sync_config                       = [
+        {
+            enabled         = false
+            rotation_config = []
+        },
+    ]
+    security_posture_config                  = [
+        {
+            mode               = "BASIC"
+            vulnerability_mode = "VULNERABILITY_MODE_UNSPECIFIED"
+        },
+    ]
+    self_link                                = "https://container.googleapis.com/v1/projects/project-bf409b18-d41f-4693-bcb/zones/europe-west1-b/clusters/aui-devops"
+    service_external_ips_config              = [
+        {
+            enabled = false
+        },
+    ]
+    services_ipv4_cidr                       = "10.30.0.0/20"
+    subnetwork                               = "projects/project-bf409b18-d41f-4693-bcb/regions/europe-west1/subnetworks/aui-devops-nodes"
+    terraform_labels                         = {
+        "goog-terraform-provisioned" = "true"
+    }
+    tpu_ipv4_cidr_block                      = null
+    user_managed_keys_config                 = []
+    vertical_pod_autoscaling                 = []
+    workload_identity_config                 = [
+        {
+            workload_pool = "project-bf409b18-d41f-4693-bcb.svc.id.goog"
+        },
+    ]
+}
+
+# helm_release.cert_manager:
+resource "helm_release" "cert_manager" {
+    atomic                     = false
+    chart                      = "cert-manager"
+    cleanup_on_fail            = false
+    create_namespace           = true
+    dependency_update          = false
+    disable_crd_hooks          = false
+    disable_openapi_validation = false
+    disable_webhooks           = false
+    force_update               = false
+    id                         = "cert-manager"
+    lint                       = false
+    max_history                = 0
+    metadata                   = {
+        app_version    = "v1.21.3"
+        chart          = "cert-manager"
+        first_deployed = 1796590795
+        last_deployed  = 1796590795
+        name           = "cert-manager"
+        namespace      = "cert-manager"
+        notes          = <<-EOT
+            cert-manager v1.21.3 has been deployed successfully!
+            
+            In order to begin issuing certificates, you will need to set up a ClusterIssuer
+            or Issuer resource (for example, by creating a 'letsencrypt-staging' issuer).
+            
+            More information on the different types of issuers and how to configure them
+            can be found in our documentation:
+            
+            https://cert-manager.io/docs/configuration/
+            
+            For information on how to configure cert-manager to automatically provision
+            Certificates for Ingress resources, take a look at the `ingress-shim`
+            documentation:
+            
+            https://cert-manager.io/docs/usage/ingress/
+            
+            For information on how to configure cert-manager to automatically provision
+            Certificates for Gateway API resources, take a look at the `gateway resource`
+            documentation:
+            
+            https://cert-manager.io/docs/usage/gateway/
+        EOT
+        revision       = 1
+        values         = jsonencode(
+            {
+                crds = {
+                    enabled = true
+                }
+            }
+        )
+        version        = "v1.21.3"
+    }
+    name                       = "cert-manager"
+    namespace                  = "cert-manager"
+    pass_credentials           = false
+    recreate_pods              = false
+    render_subchart_notes      = true
+    replace                    = false
+    repository                 = "https://charts.jetstack.io"
+    reset_values               = false
+    reuse_values               = false
+    set                        = [
+        {
+            name  = "crds.enabled"
+            type  = null
+            value = "true"
+        },
+    ]
+    set_wo                     = (write-only attribute)
+    skip_crds                  = false
+    status                     = "deployed"
+    take_ownership             = false
+    timeout                    = 300
+    upgrade_install            = false
+    verify                     = false
+    version                    = "v1.21.3"
+    wait                       = true
+    wait_for_jobs              = false
+}
+
+# helm_release.cluster_issuer:
+resource "helm_release" "cluster_issuer" {
+    atomic                     = false
+    chart                      = "./charts/cluster-issuer"
+    cleanup_on_fail            = false
+    create_namespace           = false
+    dependency_update          = false
+    disable_crd_hooks          = false
+    disable_openapi_validation = false
+    disable_webhooks           = false
+    force_update               = false
+    id                         = "letsencrypt-issuer"
+    lint                       = false
+    max_history                = 0
+    metadata                   = {
+        app_version    = ""
+        chart          = "cluster-issuer"
+        first_deployed = 1796590845
+        last_deployed  = 1796590845
+        name           = "letsencrypt-issuer"
+        namespace      = "cert-manager"
+        notes          = ""
+        revision       = 1
+        values         = jsonencode(
+            {
+                email = "REDACTED-EMAIL"
+            }
+        )
+        version        = "0.1.0"
+    }
+    name                       = "letsencrypt-issuer"
+    namespace                  = "cert-manager"
+    pass_credentials           = false
+    recreate_pods              = false
+    render_subchart_notes      = true
+    replace                    = false
+    reset_values               = false
+    reuse_values               = false
+    set                        = [
+        {
+            name  = "email"
+            type  = null
+            value = "REDACTED-EMAIL"
+        },
+    ]
+    set_wo                     = (write-only attribute)
+    skip_crds                  = false
+    status                     = "deployed"
+    take_ownership             = false
+    timeout                    = 300
+    upgrade_install            = false
+    verify                     = false
+    version                    = "0.1.0"
+    wait                       = true
+    wait_for_jobs              = false
+}
+
+# helm_release.jenkins:
+resource "helm_release" "jenkins" {
+    atomic                     = false
+    chart                      = "jenkins"
+    cleanup_on_fail            = false
+    create_namespace           = false
+    dependency_update          = false
+    disable_crd_hooks          = false
+    disable_openapi_validation = false
+    disable_webhooks           = false
+    force_update               = false
+    id                         = "jenkins"
+    lint                       = false
+    max_history                = 0
+    metadata                   = {
+        app_version    = "2.580.3"
+        chart          = "jenkins"
+        first_deployed = 1796590849
+        last_deployed  = 1796590849
+        name           = "jenkins"
+        namespace      = "jenkins"
+        notes          = <<-EOT
+            1. Get your 'admin' user password by running:
+              kubectl exec --namespace jenkins -it svc/jenkins -c jenkins -- /bin/cat /run/secrets/additional/chart-admin-password && echo
+            2. Visit https://jenkins.34-140-226-24.sslip.io
+            
+            3. Login with the password from step 1 and the username: admin
+            4. Configure security realm and authorization strategy
+            5. Use Jenkins Configuration as Code by specifying configScripts in your values.yaml file, see documentation: https://jenkins.34-140-226-24.sslip.io/configuration-as-code and examples: https://github.com/jenkinsci/configuration-as-code-plugin/tree/master/demos
+            
+            For more information on running Jenkins on Kubernetes, visit:
+            https://cloud.google.com/solutions/jenkins-on-container-engine
+            
+            For more information about Jenkins Configuration as Code, visit:
+            https://jenkins.io/projects/jcasc/
+            
+            
+            NOTE: Consider using a custom image with pre-installed plugins
+        EOT
+        revision       = 1
+        values         = jsonencode(
+            {
+                agent       = {
+                    enabled                  = true
+                    serviceAccount           = "jenkins-deployer"
+                    useDefaultServiceAccount = false
+                }
+                controller  = {
+                    JCasC          = {
+                        configScripts = {
+                            global-env = <<-EOT
+                                jenkins:
+                                  systemMessage: "AUI DevOps assignment - managed as code (JCasC)"
+                                  globalNodeProperties:
+                                    - envVars:
+                                        env:
+                                          - key: DOCKERHUB_REPO
+                                            value: "maxyana/aui-devops-service"
+                                          - key: APP_HOST
+                                            value: "app.34-140-226-24.sslip.io"
+                                          - key: K8S_NAMESPACE
+                                            value: "devops"
+                            EOT
+                            jobs       = <<-EOT
+                                jobs:
+                                  - script: |
+                                      ['app-ci-cd': 'jenkins/Jenkinsfile.cicd',
+                                       'app-scale': 'jenkins/Jenkinsfile.scale',
+                                       'app-inject-file': 'jenkins/Jenkinsfile.inject'].each { name, path ->
+                                        pipelineJob(name) {
+                                          definition {
+                                            cpsScm {
+                                              scm {
+                                                git {
+                                                  remote { url('https://github.com/maxyana84-lab/aui-devops-service.git') }
+                                                  branch('*/main')
+                                                }
+                                              }
+                                              scriptPath(path)
+                                              lightweight(true)
+                                            }
+                                          }
+                                        }
+                                      }
+                            EOT
+                        }
+                        defaultConfig = true
+                    }
+                    admin          = {
+                        createSecret = true
+                        password     = "(sensitive value)"
+                        username     = "admin"
+                    }
+                    ingress        = {
+                        annotations      = {
+                            "cert-manager.io/cluster-issuer"                   = "letsencrypt"
+                            "traefik.ingress.kubernetes.io/router.entrypoints" = "websecure"
+                        }
+                        enabled          = true
+                        hostName         = "jenkins.34-140-226-24.sslip.io"
+                        ingressClassName = "traefik"
+                        tls              = [
+                            {
+                                hosts      = [
+                                    "jenkins.34-140-226-24.sslip.io",
+                                ]
+                                secretName = "jenkins-tls"
+                            },
+                        ]
+                    }
+                    installPlugins = [
+                        "kubernetes",
+                        "workflow-aggregator",
+                        "git",
+                        "configuration-as-code",
+                        "job-dsl",
+                        "generic-webhook-trigger",
+                        "kubernetes-credentials-provider",
+                        "credentials-binding",
+                        "pipeline-stage-view",
+                        "timestamper",
+                    ]
+                    numExecutors   = 0
+                    resources      = {
+                        limits   = {
+                            memory = "2Gi"
+                        }
+                        requests = {
+                            cpu    = "500m"
+                            memory = "1Gi"
+                        }
+                    }
+                }
+                persistence = {
+                    enabled = true
+                    size    = "10Gi"
+                }
+                rbac        = {
+                    readSecrets = true
+                }
+            }
+        )
+        version        = "5.14.10"
+    }
+    name                       = "jenkins"
+    namespace                  = "jenkins"
+    pass_credentials           = false
+    recreate_pods              = false
+    render_subchart_notes      = true
+    replace                    = false
+    repository                 = "https://charts.jenkins.io"
+    reset_values               = false
+    reuse_values               = false
+    set_sensitive              = [
+        {
+            name  = "controller.admin.password"
+            value = (sensitive value)
+        },
+    ]
+    set_wo                     = (write-only attribute)
+    skip_crds                  = false
+    status                     = "deployed"
+    take_ownership             = false
+    timeout                    = 900
+    upgrade_install            = false
+    values                     = [
+        <<-EOT
+            controller:
+              admin:
+                username: admin
+                createSecret: true
+            
+              # Only the plugins we need; versions are resolved at install time.
+              installPlugins:
+                - kubernetes
+                - workflow-aggregator
+                - git
+                - configuration-as-code
+                - job-dsl
+                - generic-webhook-trigger
+                - kubernetes-credentials-provider
+                - credentials-binding
+                - pipeline-stage-view
+                - timestamper
+            
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 1Gi
+                limits:
+                  memory: 2Gi
+            
+              # Builds never run on the controller: only on dynamic Kubernetes agents.
+              numExecutors: 0
+            
+              ingress:
+                enabled: true
+                ingressClassName: traefik
+                hostName: jenkins.34-140-226-24.sslip.io
+                annotations:
+                  cert-manager.io/cluster-issuer: letsencrypt
+                  traefik.ingress.kubernetes.io/router.entrypoints: websecure
+                tls:
+                  - secretName: jenkins-tls
+                    hosts:
+                      - jenkins.34-140-226-24.sslip.io
+            
+              JCasC:
+                defaultConfig: true
+                configScripts:
+                  global-env: |
+                    jenkins:
+                      systemMessage: "AUI DevOps assignment - managed as code (JCasC)"
+                      globalNodeProperties:
+                        - envVars:
+                            env:
+                              - key: DOCKERHUB_REPO
+                                value: "maxyana/aui-devops-service"
+                              - key: APP_HOST
+                                value: "app.34-140-226-24.sslip.io"
+                              - key: K8S_NAMESPACE
+                                value: "devops"
+                  jobs: |
+                    jobs:
+                      - script: |
+                          ['app-ci-cd': 'jenkins/Jenkinsfile.cicd',
+                           'app-scale': 'jenkins/Jenkinsfile.scale',
+                           'app-inject-file': 'jenkins/Jenkinsfile.inject'].each { name, path ->
+                            pipelineJob(name) {
+                              definition {
+                                cpsScm {
+                                  scm {
+                                    git {
+                                      remote { url('https://github.com/maxyana84-lab/aui-devops-service.git') }
+                                      branch('*/main')
+                                    }
+                                  }
+                                  scriptPath(path)
+                                  lightweight(true)
+                                }
+                              }
+                            }
+                          }
+            
+            agent:
+              enabled: true
+              # Agent pods run with this SA; it may only deploy to the `devops` namespace.
+              serviceAccount: jenkins-deployer
+              useDefaultServiceAccount: false
+            
+            # Lets the kubernetes-credentials-provider plugin turn labelled Secrets in the
+            # jenkins namespace into Jenkins credentials (the Docker Hub token never goes
+            # through Git or Terraform state).
+            rbac:
+              readSecrets: true
+            
+            persistence:
+              enabled: true
+              size: 10Gi
+        EOT,
+    ]
+    verify                     = false
+    version                    = "5.14.10"
+    wait                       = true
+    wait_for_jobs              = false
+}
+
+# helm_release.monitoring[0]:
+resource "helm_release" "monitoring" {
+    atomic                     = false
+    chart                      = "kube-prometheus-stack"
+    cleanup_on_fail            = false
+    create_namespace           = true
+    dependency_update          = false
+    disable_crd_hooks          = false
+    disable_openapi_validation = false
+    disable_webhooks           = false
+    force_update               = false
+    id                         = "monitoring"
+    lint                       = false
+    max_history                = 0
+    metadata                   = {
+        app_version    = "v0.95.2"
+        chart          = "kube-prometheus-stack"
+        first_deployed = 1796590858
+        last_deployed  = 1796590858
+        name           = "monitoring"
+        namespace      = "monitoring"
+        notes          = <<-EOT
+            kube-state-metrics is a simple service that listens to the Kubernetes API server and generates metrics about the state of the objects.
+            The exposed metrics can be found here:
+            https://github.com/kubernetes/kube-state-metrics/blob/master/docs/README.md#exposed-metrics
+            
+            The metrics are exported on the HTTP endpoint /metrics on the listening port.
+            In your case, monitoring-kube-state-metrics.monitoring.svc.cluster.local:8080/metrics
+            
+            They are served either as plaintext or protobuf depending on the Accept header.
+            They are designed to be consumed either by Prometheus itself or by a scraper that is compatible with scraping a Prometheus client endpoint.
+            
+            kube-prometheus-stack has been installed. Check its status by running:
+              kubectl --namespace monitoring get pods -l "release=monitoring"
+            
+            Get Grafana 'admin' user password by running:
+            
+              kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+            
+            Access Grafana local instance:
+            
+              export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+              kubectl --namespace monitoring port-forward $POD_NAME 3000
+            
+            Get your grafana admin user password by running:
+            
+              kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+            
+            
+            Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+            
+            1. Get the application URL by running these commands:
+              export POD_NAME=$(kubectl get pods --namespace monitoring -l "app.kubernetes.io/name=prometheus-node-exporter,app.kubernetes.io/instance=monitoring" -o jsonpath="{.items[0].metadata.name}")
+              echo "Visit http://127.0.0.1:9100 to use your application"
+              kubectl port-forward --namespace monitoring $POD_NAME 9100
+            1. Get your 'admin' user password by running:
+            
+               kubectl get secret --namespace monitoring monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 --decode ; echo
+            
+            
+            2. The Grafana server can be accessed via port 80 on the following DNS name from within your cluster:
+            
+               monitoring-grafana.monitoring.svc.cluster.local
+            
+               If you configure Grafana itself to listen on port 80, grant the container
+               the `NET_BIND_SERVICE` capability in values.yaml and reinstall:
+               ```
+               containerSecurityContext:
+                 capabilities:
+                   add:
+                     - NET_BIND_SERVICE
+               ```
+               For details, see https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#http_port.
+            
+               From outside the cluster, the server URL(s) are:
+                 http://grafana.34-140-226-24.sslip.io
+            
+            3. Login with the password from step 1 and the username: admin
+            #################################################################################
+            ######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+            ######            the Grafana pod is terminated.                            #####
+            #################################################################################
+        EOT
+        revision       = 1
+        values         = jsonencode(
+            {
+                alertmanager = {
+                    enabled = false
+                }
+                grafana      = {
+                    adminPassword = "(sensitive value)"
+                    ingress       = {
+                        annotations      = {
+                            "cert-manager.io/cluster-issuer"                   = "letsencrypt"
+                            "traefik.ingress.kubernetes.io/router.entrypoints" = "websecure"
+                        }
+                        enabled          = true
+                        hosts            = [
+                            "grafana.34-140-226-24.sslip.io",
+                        ]
+                        ingressClassName = "traefik"
+                        tls              = [
+                            {
+                                hosts      = [
+                                    "grafana.34-140-226-24.sslip.io",
+                                ]
+                                secretName = "grafana-tls"
+                            },
+                        ]
+                    }
+                }
+                prometheus   = {
+                    prometheusSpec = {
+                        podMonitorSelectorNilUsesHelmValues     = false
+                        resources                               = {
+                            requests = {
+                                cpu    = "200m"
+                                memory = "512Mi"
+                            }
+                        }
+                        retention                               = "3d"
+                        serviceMonitorSelectorNilUsesHelmValues = false
+                    }
+                }
+            }
+        )
+        version        = "94.5.0"
+    }
+    name                       = "monitoring"
+    namespace                  = "monitoring"
+    pass_credentials           = false
+    recreate_pods              = false
+    render_subchart_notes      = true
+    replace                    = false
+    repository                 = "https://prometheus-community.github.io/helm-charts"
+    reset_values               = false
+    reuse_values               = false
+    set_sensitive              = [
+        {
+            name  = "grafana.adminPassword"
+            value = (sensitive value)
+        },
+    ]
+    set_wo                     = (write-only attribute)
+    skip_crds                  = false
+    status                     = "deployed"
+    take_ownership             = false
+    timeout                    = 900
+    upgrade_install            = false
+    values                     = [
+        <<-EOT
+            grafana:
+              ingress:
+                enabled: true
+                ingressClassName: traefik
+                hosts:
+                  - grafana.34-140-226-24.sslip.io
+                annotations:
+                  cert-manager.io/cluster-issuer: letsencrypt
+                  traefik.ingress.kubernetes.io/router.entrypoints: websecure
+                tls:
+                  - secretName: grafana-tls
+                    hosts:
+                      - grafana.34-140-226-24.sslip.io
+            
+            prometheus:
+              prometheusSpec:
+                # Pick up ServiceMonitors from every namespace (e.g. `devops`).
+                serviceMonitorSelectorNilUsesHelmValues: false
+                podMonitorSelectorNilUsesHelmValues: false
+                retention: 3d
+                resources:
+                  requests:
+                    cpu: 200m
+                    memory: 512Mi
+            
+            alertmanager:
+              enabled: false
+        EOT,
+    ]
+    verify                     = false
+    version                    = "94.5.0"
+    wait                       = true
+    wait_for_jobs              = false
+}
+
+# helm_release.traefik:
+resource "helm_release" "traefik" {
+    atomic                     = false
+    chart                      = "traefik"
+    cleanup_on_fail            = false
+    create_namespace           = true
+    dependency_update          = false
+    disable_crd_hooks          = false
+    disable_openapi_validation = false
+    disable_webhooks           = false
+    force_update               = false
+    id                         = "traefik"
+    lint                       = false
+    max_history                = 0
+    metadata                   = {
+        app_version    = "v3.8.0"
+        chart          = "traefik"
+        first_deployed = 1796590798
+        last_deployed  = 1796590798
+        name           = "traefik"
+        namespace      = "traefik"
+        notes          = <<-EOT
+            traefik with docker.io/traefik:v3.8.0 has been deployed successfully on traefik namespace!
+        EOT
+        revision       = 1
+        values         = jsonencode(
+            {
+                ingressClass = {
+                    enabled        = true
+                    isDefaultClass = true
+                }
+                metrics      = {
+                    prometheus = {
+                        serviceMonitor = {
+                            enabled = false
+                        }
+                    }
+                }
+                ports        = {
+                    web       = {
+                        allowACMEByPass = true
+                        http            = {
+                            redirections = {
+                                entryPoint = {
+                                    permanent = true
+                                    scheme    = "https"
+                                    to        = "websecure"
+                                }
+                            }
+                        }
+                    }
+                    websecure = {
+                        http = {
+                            tls = {
+                                enabled = true
+                            }
+                        }
+                    }
+                }
+                resources    = {
+                    limits   = {
+                        memory = "256Mi"
+                    }
+                    requests = {
+                        cpu    = "100m"
+                        memory = "128Mi"
+                    }
+                }
+                service      = {
+                    spec = {
+                        externalTrafficPolicy = "Local"
+                        loadBalancerIP        = "34.140.226.24"
+                        type                  = "LoadBalancer"
+                    }
+                }
+            }
+        )
+        version        = "43.1.0"
+    }
+    name                       = "traefik"
+    namespace                  = "traefik"
+    pass_credentials           = false
+    recreate_pods              = false
+    render_subchart_notes      = true
+    replace                    = false
+    repository                 = "https://traefik.github.io/charts"
+    reset_values               = false
+    reuse_values               = false
+    set_wo                     = (write-only attribute)
+    skip_crds                  = false
+    status                     = "deployed"
+    take_ownership             = false
+    timeout                    = 300
+    upgrade_install            = false
+    values                     = [
+        <<-EOT
+            service:
+              spec:
+                type: LoadBalancer
+                loadBalancerIP: 34.140.226.24
+                externalTrafficPolicy: Local
+            
+            ports:
+              web:
+                # Let's Encrypt HTTP-01 challenges must reach port 80; everything else is
+                # permanently redirected to HTTPS.
+                allowACMEByPass: true
+                http:
+                  redirections:
+                    entryPoint:
+                      to: websecure
+                      scheme: https
+                      permanent: true
+              websecure:
+                http:
+                  tls:
+                    enabled: true
+            
+            ingressClass:
+              enabled: true
+              isDefaultClass: true
+            
+            metrics:
+              prometheus:
+                serviceMonitor:
+                  enabled: false
+            
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                memory: 256Mi
+        EOT,
+    ]
+    verify                     = false
+    version                    = "43.1.0"
+    wait                       = true
+    wait_for_jobs              = false
+}
+
+# kubernetes_namespace_v1.devops:
+resource "kubernetes_namespace_v1" "devops" {
+    id                               = "devops"
+    wait_for_default_service_account = false
+
+    metadata {
+        generation       = 0
+        labels           = {
+            "pod-security.kubernetes.io/enforce" = "restricted"
+        }
+        name             = "devops"
+        resource_version = "1796590794402303017"
+        uid              = "69454dc0-3111-4b10-bde6-7befdff7aab0"
+    }
+}
+
+# kubernetes_namespace_v1.jenkins:
+resource "kubernetes_namespace_v1" "jenkins" {
+    id                               = "jenkins"
+    wait_for_default_service_account = false
+
+    metadata {
+        generation       = 0
+        name             = "jenkins"
+        resource_version = "1796590794402111000"
+        uid              = "d19f99ef-3ef9-44f8-bfd7-052eb241e3ce"
+    }
+}
+
+# kubernetes_role_binding_v1.deployer:
+resource "kubernetes_role_binding_v1" "deployer" {
+    id = "devops/jenkins-deployer"
+
+    metadata {
+        generation       = 0
+        name             = "jenkins-deployer"
+        namespace        = "devops"
+        resource_version = "1796590794654111017"
+        uid              = "6759c19c-c747-4a70-bd3b-c5a7135e91f0"
+    }
+
+    role_ref {
+        api_group = "rbac.authorization.k8s.io"
+        kind      = "Role"
+        name      = "jenkins-deployer"
+    }
+
+    subject {
+        api_group = null
+        kind      = "ServiceAccount"
+        name      = "jenkins-deployer"
+        namespace = "jenkins"
+    }
+}
+
+# kubernetes_role_v1.deployer:
+resource "kubernetes_role_v1" "deployer" {
+    id = "devops/jenkins-deployer"
+
+    metadata {
+        generation       = 0
+        name             = "jenkins-deployer"
+        namespace        = "devops"
+        resource_version = "1796590794545519013"
+        uid              = "2cf96e9e-1307-4789-8140-d85710528cfd"
+    }
+
+    rule {
+        api_groups     = [
+            null,
+            "apps",
+            "autoscaling",
+            "monitoring.coreos.com",
+            "networking.k8s.io",
+            "policy",
+        ]
+        resource_names = []
+        resources      = [
+            "configmaps",
+            "deployments",
+            "deployments/scale",
+            "events",
+            "horizontalpodautoscalers",
+            "ingresses",
+            "networkpolicies",
+            "poddisruptionbudgets",
+            "pods",
+            "pods/log",
+            "replicasets",
+            "servicemonitors",
+            "services",
+        ]
+        verbs          = [
+            "create",
+            "delete",
+            "get",
+            "list",
+            "patch",
+            "update",
+            "watch",
+        ]
+    }
+    rule {
+        api_groups     = [
+            null,
+        ]
+        resource_names = []
+        resources      = [
+            "secrets",
+        ]
+        verbs          = [
+            "create",
+            "get",
+            "patch",
+            "update",
+        ]
+    }
+    rule {
+        api_groups     = [
+            "cert-manager.io",
+        ]
+        resource_names = []
+        resources      = [
+            "certificates",
+        ]
+        verbs          = [
+            "get",
+            "list",
+            "watch",
+        ]
+    }
+}
+
+# kubernetes_service_account_v1.deployer:
+resource "kubernetes_service_account_v1" "deployer" {
+    automount_service_account_token = true
+    default_secret_name             = null
+    id                              = "jenkins/jenkins-deployer"
+
+    metadata {
+        generate_name    = null
+        generation       = 0
+        name             = "jenkins-deployer"
+        namespace        = "jenkins"
+        resource_version = "1796590794495007002"
+        uid              = "25ff1c88-c06c-411e-8c80-1279dc4d9a5e"
+    }
+}
+
+# random_password.grafana_admin:
+resource "random_password" "grafana_admin" {
+    bcrypt_hash = (sensitive value)
+    id          = "none"
+    length      = 20
+    lower       = true
+    min_lower   = 0
+    min_numeric = 0
+    min_special = 0
+    min_upper   = 0
+    number      = true
+    numeric     = true
+    result      = (sensitive value)
+    special     = false
+    upper       = true
+}
+
+# random_password.jenkins_admin:
+resource "random_password" "jenkins_admin" {
+    bcrypt_hash = (sensitive value)
+    id          = "none"
+    length      = 20
+    lower       = true
+    min_lower   = 0
+    min_numeric = 0
+    min_special = 0
+    min_upper   = 0
+    number      = true
+    numeric     = true
+    result      = (sensitive value)
+    special     = false
+    upper       = true
+}
+
+
+Outputs:
+
+app_url = "https://app.34-140-226-24.sslip.io"
+grafana_admin_password = (sensitive value)
+grafana_url = "https://grafana.34-140-226-24.sslip.io"
+jenkins_admin_password = (sensitive value)
+jenkins_url = "https://jenkins.34-140-226-24.sslip.io"

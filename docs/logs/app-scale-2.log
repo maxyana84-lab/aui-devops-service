@@ -1,0 +1,184 @@
+Started by user Jenkins Admin
+Obtained jenkins/Jenkinsfile.scale from git https://github.com/maxyana84-lab/aui-devops-service.git
+[Pipeline] Start of Pipeline
+[Pipeline] readTrusted
+Obtained jenkins/pod-templates/kubectl.yaml from git https://github.com/maxyana84-lab/aui-devops-service.git
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/app-scale-2-sbm02-4gxrh-gck15
+[PodInfo] jenkins/app-scale-2-sbm02-4gxrh-gck15
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [kubectl jnlp]
+[PodInfo] jenkins/app-scale-2-sbm02-4gxrh-gck15
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [kubectl jnlp]
+Agent app-scale-2-sbm02-4gxrh-gck15 is provisioned from template app-scale_2-sbm02-4gxrh
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1796660265627"
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/app-scale/2/"
+    runUrl: "job/app-scale/2/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "976371ccfe23af501d42f838cbaea557f6949f21"
+    jenkins/label: "app-scale_2-sbm02"
+    kubernetes.jenkins.io/controller: "http___jenkins_jenkins_svc_cluster_local_8080x"
+  name: "app-scale-2-sbm02-4gxrh-gck15"
+  namespace: "jenkins"
+spec:
+  containers:
+  - args:
+    - "infinity"
+    command:
+    - "sleep"
+    env:
+    - name: "HOME"
+      value: "/tmp"
+    image: "alpine/k8s:1.36.7"
+    name: "kubectl"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "app-scale-2-sbm02-4gxrh-gck15"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "app-scale-2-sbm02-4gxrh-gck15"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3391.va_37fa_a_305d6d-1-jdk25"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  securityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  serviceAccountName: "jenkins-deployer"
+  volumes:
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+Running on app-scale-2-sbm02-4gxrh-gck15 in /home/jenkins/agent/workspace/app-scale
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/maxyana84-lab/aui-devops-service.git
+ > git init /home/jenkins/agent/workspace/app-scale # timeout=10
+Fetching upstream changes from https://github.com/maxyana84-lab/aui-devops-service.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maxyana84-lab/aui-devops-service.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/maxyana84-lab/aui-devops-service.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 661be1ed634d16e2a7ba26a7b40b6cb4a41b740f (refs/remotes/origin/main)
+Commit message: "Merge pull request #3 from maxyana84-lab/docs/cloudshell-terraform"
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 661be1ed634d16e2a7ba26a7b40b6cb4a41b740f # timeout=10
+ > git rev-list --no-walk f1f72f82cd7cabe2682061dcc8bb1379c6c949d2 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-07T16:17:56.098Z] Timeout set to expire in 15 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Validate parameters)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Update image tag)
+Stage "Update image tag" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Scale)
+[Pipeline] sh
+[2026-12-07T16:17:57.236Z] + MAX=10
+[2026-12-07T16:17:57.236Z] + kubectl -n devops patch hpa aui-devops-service --type merge -p '{"spec":{"minReplicas":3,"maxReplicas":10}}'
+[2026-12-07T16:17:57.236Z] horizontalpodautoscaler.autoscaling/aui-devops-service patched
+[2026-12-07T16:17:57.236Z] + kubectl -n devops scale deployment/aui-devops-service '--replicas=3'
+[2026-12-07T16:17:57.504Z] deployment.apps/aui-devops-service scaled
+[2026-12-07T16:17:57.504Z] + kubectl -n devops rollout status deployment/aui-devops-service '--timeout=5m'
+[2026-12-07T16:17:57.768Z] Waiting for deployment "aui-devops-service" rollout to finish: 2 out of 3 new replicas have been updated...
+[2026-12-07T16:17:57.768Z] Waiting for deployment "aui-devops-service" rollout to finish: 2 of 3 updated replicas are available...
+[2026-12-07T16:18:05.923Z] deployment "aui-devops-service" successfully rolled out
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+[Pipeline] sh
+[2026-12-07T16:18:06.586Z] + kubectl -n devops get deployment aui-devops-service -o 'jsonpath={"replicas: "}{.status.readyReplicas}{"/"}{.spec.replicas}{"\nimage: "}{.spec.template.spec.containers[0].image}{"\n"}'
+[2026-12-07T16:18:06.586Z] replicas: 3/3
+[2026-12-07T16:18:06.586Z] image: docker.io/maxyana/aui-devops-service:9-661be1e
+[2026-12-07T16:18:06.586Z] + kubectl -n devops get hpa aui-devops-service
+[2026-12-07T16:18:06.586Z] NAME                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+[2026-12-07T16:18:06.586Z] aui-devops-service   Deployment/aui-devops-service   cpu: <unknown>/60%   3         10        2          7m55s
+[2026-12-07T16:18:06.586Z] + kubectl -n devops get pods -l 'app=aui-devops-service' -o wide
+[2026-12-07T16:18:06.852Z] NAME                                  READY   STATUS    RESTARTS   AGE     IP           NODE                                        NOMINATED NODE   READINESS GATES
+[2026-12-07T16:18:06.852Z] aui-devops-service-6c6cf86845-lkdh7   1/1     Running   0          9s      10.20.0.43   gke-aui-devops-default-pool-70ff11d7-f5nm   <none>           <none>
+[2026-12-07T16:18:06.852Z] aui-devops-service-6c6cf86845-smlpg   1/1     Running   0          7m55s   10.20.0.39   gke-aui-devops-default-pool-70ff11d7-f5nm   <none>           <none>
+[2026-12-07T16:18:06.852Z] aui-devops-service-6c6cf86845-xzj4j   1/1     Running   0          7m40s   10.20.0.41   gke-aui-devops-default-pool-70ff11d7-f5nm   <none>           <none>
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+Finished: SUCCESS

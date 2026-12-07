@@ -102,4 +102,6 @@ Step-by-step guides (in Russian): `docs/01-accounts-ru.md`, `docs/02-gcp-ru.md`.
 - [x] Service + tests, Dockerfile
 - [x] Terraform code (GKE + platform)
 - [x] Kubernetes manifests, Jenkins pipelines, load test, monitoring config
-- [ ] Applied in GCP: state files, screenshots, run logs (`docs/`)
+- [x] Applied in GCP: all three pipelines green, HTTPS, HPA load test, monitoring
+- [x] Evidence: [docs/REPORT.md](docs/REPORT.md) maps every requirement to code and [screenshots](docs/screenshots/)
+- [x] Terraform state (secrets redacted) in [docs/state/](docs/state/) and pipeline console logs in [docs/logs/](docs/logs/)
