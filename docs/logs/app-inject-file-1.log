@@ -1,0 +1,182 @@
+Started by user Jenkins Admin
+Obtained jenkins/Jenkinsfile.inject from git https://github.com/maxyana84-lab/aui-devops-service.git
+[Pipeline] Start of Pipeline
+[Pipeline] readTrusted
+Obtained jenkins/pod-templates/kubectl.yaml from git https://github.com/maxyana84-lab/aui-devops-service.git
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/app-inject-file-1-vhnfk-l8z68-3cbsc
+[PodInfo] jenkins/app-inject-file-1-vhnfk-l8z68-3cbsc
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [kubectl jnlp]
+[PodInfo] jenkins/app-inject-file-1-vhnfk-l8z68-3cbsc
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [kubectl jnlp]
+Agent app-inject-file-1-vhnfk-l8z68-3cbsc is provisioned from template app-inject-file_1-vhnfk-l8z68
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1796660381836"
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/app-inject-file/1/"
+    runUrl: "job/app-inject-file/1/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "a8f2fdced52a8c9e1701627899361f241079329b"
+    jenkins/label: "app-inject-file_1-vhnfk"
+    kubernetes.jenkins.io/controller: "http___jenkins_jenkins_svc_cluster_local_8080x"
+  name: "app-inject-file-1-vhnfk-l8z68-3cbsc"
+  namespace: "jenkins"
+spec:
+  containers:
+  - args:
+    - "infinity"
+    command:
+    - "sleep"
+    env:
+    - name: "HOME"
+      value: "/tmp"
+    image: "alpine/k8s:1.36.7"
+    name: "kubectl"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "app-inject-file-1-vhnfk-l8z68-3cbsc"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "app-inject-file-1-vhnfk-l8z68-3cbsc"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3391.va_37fa_a_305d6d-1-jdk25"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  securityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  serviceAccountName: "jenkins-deployer"
+  volumes:
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+Running on app-inject-file-1-vhnfk-l8z68-3cbsc in /home/jenkins/agent/workspace/app-inject-file
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/maxyana84-lab/aui-devops-service.git
+ > git init /home/jenkins/agent/workspace/app-inject-file # timeout=10
+Fetching upstream changes from https://github.com/maxyana84-lab/aui-devops-service.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maxyana84-lab/aui-devops-service.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/maxyana84-lab/aui-devops-service.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 661be1ed634d16e2a7ba26a7b40b6cb4a41b740f (refs/remotes/origin/main)
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 661be1ed634d16e2a7ba26a7b40b6cb4a41b740f # timeout=10
+Commit message: "Merge pull request #3 from maxyana84-lab/docs/cloudshell-terraform"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-07T16:19:50.625Z] Timeout set to expire in 15 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Validate parameters)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Update ConfigMap)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] writeFile
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-07T16:19:51.708Z] + kubectl -n devops get configmap injected-files
+[2026-12-07T16:19:51.708Z] + kubectl -n devops create configmap injected-files
+[2026-12-07T16:19:51.708Z] configmap/injected-files created
+[2026-12-07T16:19:51.708Z] + kubectl -n devops patch configmap injected-files --type merge --patch-file patch.json
+[2026-12-07T16:19:51.982Z] configmap/injected-files patched
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restart pods)
+Stage "Restart pods" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify inside the pods)
+[Pipeline] sh
+[2026-12-07T16:19:52.788Z] + seq 1 24
+[2026-12-07T16:19:52.788Z] + curl -fsS https://app.34-140-226-24.sslip.io/files/ -o result.json
+[2026-12-07T16:19:52.788Z] + echo 'File is present in the pods:'
+[2026-12-07T16:19:52.788Z] File is present in the pods:
+[2026-12-07T16:19:52.788Z] + cat result.json
+[2026-12-07T16:19:52.788Z] + echo
+[2026-12-07T16:19:52.788Z] 
+[2026-12-07T16:19:52.788Z] + exit 0
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+Finished: SUCCESS

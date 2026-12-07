@@ -16,12 +16,12 @@ from the running environment. Screenshots are in [`docs/screenshots/`](screensho
 
 | # | Requirement | Implementation | Evidence |
 |---|---|---|---|
-| 1 | Kubernetes cluster as IaC (Terraform, GCP) | [`terraform/01-gke`](../terraform/01-gke), [`terraform/02-platform`](../terraform/02-platform) | [14](screenshots/14-terraform-01-gke-outputs.jpg), [15](screenshots/15-terraform-02-platform-state.jpg) |
+| 1 | Kubernetes cluster as IaC (Terraform, GCP) | [`terraform/01-gke`](../terraform/01-gke), [`terraform/02-platform`](../terraform/02-platform) | [state](state/), [14](screenshots/14-terraform-01-gke-outputs.jpg), [15](screenshots/15-terraform-02-platform-state.jpg) |
 | 2 | Dockerfile for the service | [`app/Dockerfile`](../app/Dockerfile) | [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg) (build & push stage) |
 | 3 | Jenkins installed on the cluster | `helm_release.jenkins` in [`02-platform/main.tf`](../terraform/02-platform/main.tf), [`values/jenkins.yaml`](../terraform/02-platform/values/jenkins.yaml) | [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [07](screenshots/07-jenkins-app-scale-stage-view.jpg), [09](screenshots/09-jenkins-app-inject-file-stage-view.jpg) |
-| 3a | CI/CD pipeline on PR merge to main: build, push to private Docker Hub repo, deploy to `devops` | [`jenkins/Jenkinsfile.cicd`](../jenkins/Jenkinsfile.cicd) | [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [04](screenshots/04-rest-root.jpg) |
-| 3b | Pipeline: set replicas and image tag | [`jenkins/Jenkinsfile.scale`](../jenkins/Jenkinsfile.scale) | [07](screenshots/07-jenkins-app-scale-stage-view.jpg), [08](screenshots/08-kubectl-pods-3-replicas.jpg) |
-| 3c | Pipeline: inject a file into the pods, with content from a parameter | [`jenkins/Jenkinsfile.inject`](../jenkins/Jenkinsfile.inject) | [09](screenshots/09-jenkins-app-inject-file-stage-view.jpg), [10](screenshots/10-rest-files-injected.jpg) |
+| 3a | CI/CD pipeline on PR merge to main: build, push to private Docker Hub repo, deploy to `devops` | [`jenkins/Jenkinsfile.cicd`](../jenkins/Jenkinsfile.cicd) | [log](logs/app-ci-cd-9.log), [01](screenshots/01-jenkins-app-ci-cd-stage-view-green.jpg), [02](screenshots/02-jenkins-app-ci-cd-console-unit-tests.jpg), [04](screenshots/04-rest-root.jpg) |
+| 3b | Pipeline: set replicas and image tag | [`jenkins/Jenkinsfile.scale`](../jenkins/Jenkinsfile.scale) | [log](logs/app-scale-2.log), [07](screenshots/07-jenkins-app-scale-stage-view.jpg), [08](screenshots/08-kubectl-pods-3-replicas.jpg) |
+| 3c | Pipeline: inject a file into the pods, with content from a parameter | [`jenkins/Jenkinsfile.inject`](../jenkins/Jenkinsfile.inject) | [log](logs/app-inject-file-1.log), [09](screenshots/09-jenkins-app-inject-file-stage-view.jpg), [10](screenshots/10-rest-files-injected.jpg) |
 | 4 | Service reachable over HTTPS only | [`k8s/ingress.yaml`](../k8s/ingress.yaml), [`values/traefik.yaml`](../terraform/02-platform/values/traefik.yaml), [`charts/cluster-issuer`](../terraform/02-platform/charts/cluster-issuer) | [03](screenshots/03-cloudshell-secret-patched-and-ingress.jpg), [04](screenshots/04-rest-root.jpg)–[06](screenshots/06-rest-items.jpg), [10](screenshots/10-rest-files-injected.jpg) |
 | 5 | Kubernetes manifests | [`k8s/`](../k8s) | [08](screenshots/08-kubectl-pods-3-replicas.jpg), [11](screenshots/11-hpa-scaled-to-10.jpg) |
 | 6 | REST calls to the service | [`app/app/main.py`](../app/app/main.py) | [04](screenshots/04-rest-root.jpg), [05](screenshots/05-rest-health.jpg), [06](screenshots/06-rest-items.jpg), [10](screenshots/10-rest-files-injected.jpg) |
@@ -51,9 +51,14 @@ Evidence:
 - [15-terraform-02-platform-state](screenshots/15-terraform-02-platform-state.jpg) shows `terraform state list` with all
   resources of both stages. Sensitive outputs (admin passwords) are masked by Terraform.
 
-**State files.** The state uses a local backend in Max's Cloud Shell (`terraform/*/terraform.tfstate`). Stage 2 state holds
-the generated Jenkins/Grafana admin passwords in plain text, so it should be added to the repository only after rotating
-those passwords. In a team setup the state belongs in a versioned GCS bucket (`backend "gcs"`).
+**State files** ([`docs/state/`](state/)):
+
+- `01-gke.tfstate.redacted.json` and `02-platform.tfstate.redacted.json` are the real state files exported from the
+  running environment. Secret attributes (generated admin passwords and their hashes, the provider access token, Helm
+  `values`/`set_sensitive`, cluster certificates) and the ACME e-mail are replaced with `REDACTED`.
+- `01-gke-show.txt` and `02-platform-show.txt` hold `terraform show` output for both stages, in readable form (Terraform masks sensitive values itself).
+
+The live state uses a local backend in Cloud Shell. In a team setup it belongs in a versioned GCS bucket (`backend "gcs"`).
 
 ## 2. Dockerfile
 
@@ -164,9 +169,11 @@ read by the kubernetes-credentials-provider plugin. None are stored in Jenkins o
 
 ## Run logs
 
-The full console logs of the pipeline runs can be exported from Jenkins (`<job>/<build>/consoleText`)
-and stored in `docs/logs/`:
+Full console output of the verified pipeline runs, exported from Jenkins (`consoleText`), is in [`docs/logs/`](logs/).
+Credentials are masked by Jenkins (`********`):
 
-- `app-ci-cd #9`
-- `app-scale #2`
-- `app-inject-file #1`
+| Pipeline | Build | Log | Result |
+|---|---|---|---|
+| app-ci-cd | #9 | [app-ci-cd-9.log](logs/app-ci-cd-9.log) | SUCCESS |
+| app-scale | #2 (`REPLICAS=3`) | [app-scale-2.log](logs/app-scale-2.log) | SUCCESS |
+| app-inject-file | #1 (`message.txt`) | [app-inject-file-1.log](logs/app-inject-file-1.log) | SUCCESS |
