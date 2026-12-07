@@ -33,6 +33,9 @@ spec:
         fsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
+      # Gives Traefik time to drop a terminating pod from its endpoints
+      # before the pod stops, so rolling updates cause no 502s.
+      terminationGracePeriodSeconds: 30
       containers:
         - name: app
           image: __IMAGE__
@@ -60,6 +63,10 @@ spec:
               port: http
             initialDelaySeconds: 5
             periodSeconds: 10
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

@@ -127,12 +127,22 @@ pipeline {
     stage('Smoke test (HTTPS)') {
       steps {
         sh '''
-          for i in $(seq 1 30); do
-            if curl -fsS "https://$APP_HOST/health"; then
-              echo; curl -fsS "https://$APP_HOST/"; echo
-              exit 0
+          # The rollout has finished, but old pods may still be leaving the
+          # load balancer. Require 5 consecutive successful checks of both
+          # endpoints (one failure resets the counter), for up to ~5 minutes.
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 5 "https://$APP_HOST/health" >/dev/null \
+               && body=$(curl -fsS --max-time 5 "https://$APP_HOST/"); then
+              ok=$((ok + 1))
+              echo "check $i: OK ($ok/5) $body"
+              [ "$ok" -ge 5 ] && exit 0
+              sleep 2
+            else
+              ok=0
+              echo "check $i: https://$APP_HOST not ready yet, retrying..."
+              sleep 5
             fi
-            echo "waiting for https://$APP_HOST (certificate may still be issuing)..."; sleep 10
           done
           exit 1
         '''
